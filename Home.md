@@ -108,14 +108,14 @@ In particular:
 The graphs below show the total CPU "paint" time while loading the Rust wikipedia page. Each frame in the graph is a new paint (because of new images asynchronously loading and triggering layout). For the multi-threaded Servo case, the time recorded is the total time the paint thread is blocked waiting for paint jobs to complete (effectively this is the same as the longest running paint job).
 
 [[images/load1.png]]
-![Loading Benchmark](images/load2.png "Loading Benchmark")
-![Loading Benchmark](images/load3.png "Loading Benchmark")
+[[images/load2.png]]
+[[images/load3.png]]
 
 #### Scrolling framerate for Wikipedia - Rust
 
 The graph below shows the actual frame rate while scrolling the Rust wikipedia page.
 
-![Scrolling Benchmark](images/scrolling.png "Scrolling Benchmark")
+[[images/scrolling.png]]
 
 #### Animation transitions
 
@@ -123,15 +123,15 @@ These graphs are from a simple off-canvas demonstration page. When the green but
 
 In the desktop case, vsync is disabled for both tests. Each paint in existing renderer takes > 35ms, so only a small number of frames are rendered during the transition period. In the webrender case, each frame is rendered in well under 16.67ms, resulting in a very smooth looking transition.
 
-![Animation Benchmark](images/anim1.png "Animation Benchmark")
+[[images/anim1.png]]
 
 Although it's difficult to compare directly to the FF painting model, the image below shows the FF profiler during the transition when running on desktop.
 
-![Firefox Profiler](images/ff.png "Firefox Profiler")
+[[images/ff.png]]
 
 In the Android test case, a similar result is achieved. However, I was unable to disable vsync on the tablet. The transition on Android with webrender appeared very smooth.
 
-![Animation Benchmark](images/anim2.png "Animation Benchmark")
+[[images/anim2.png]]
 
 ### Future Work
 * Support other web content (radial, conic gradients, box shadow etc).
