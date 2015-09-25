@@ -107,7 +107,7 @@ In particular:
 
 The graphs below show the total CPU "paint" time while loading the Rust wikipedia page. Each frame in the graph is a new paint (because of new images asynchronously loading and triggering layout). For the multi-threaded Servo case, the time recorded is the total time the paint thread is blocked waiting for paint jobs to complete (effectively this is the same as the longest running paint job).
 
-![Loading Benchmark](images/load1.png "Loading Benchmark")
+[[images/load1.png]]
 ![Loading Benchmark](images/load2.png "Loading Benchmark")
 ![Loading Benchmark](images/load3.png "Loading Benchmark")
 
