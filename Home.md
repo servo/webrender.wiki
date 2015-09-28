@@ -12,7 +12,7 @@ Webrender is an experimental renderer for [Servo](https://github.com/servo/servo
   * Many of the tasks in a game engine renderer are easily parallelized.
 * Draw only what's on screen
   * Aggressively cull items.
-  * Redraw each frame.
+  * Redraw each frame (when there is something to be updated - not a constant fps like games!).
   * Cache results (such as vertex buffers, rasterized glyphs) where possible between frames.
   * Take advantage of knowledge of entire scene up front to optimize drawing.
 * Batching
