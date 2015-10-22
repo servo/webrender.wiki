@@ -1,0 +1,1 @@
+The chromium/blink developers already try to use the gpu for drawing, see [here ](https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome) some documentation of their implementation. 
