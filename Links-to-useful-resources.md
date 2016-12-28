@@ -44,6 +44,6 @@ Project page: https://developer.nvidia.com/linux-graphics-debugger
 
 ## Mesa environment variables (Linux) 
 
-Mesa provides some useful environment variables, for example ```INTEL_DEBUG=perf``` adds performance logging in stdout.
+Mesa provides some useful environment variables, for example ```INTEL_DEBUG=perf``` adds performance logging to stdout.
 
 See http://www.mesa3d.org/envvars.html for a comprehensive list.
