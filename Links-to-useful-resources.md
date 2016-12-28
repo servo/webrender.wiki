@@ -11,7 +11,7 @@ These are a few useful resources for hacking on WebRender.
 * https://open.gl/ — modern OpenGL tutorial
 * https://www.opengl.org/wiki/ — very useful resource for exhaustive explanations of OpenGL features
 
-# Usefull tools
+# Useful tools
 
 Here is a list of useful tools to work on or with WebRender.
 
