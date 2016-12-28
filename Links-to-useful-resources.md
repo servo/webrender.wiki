@@ -27,14 +27,14 @@ The ```RendererOption``` struct has two boolean fields which can be used to add 
 WebRender debugging and testing tool
 
  - Live-editing of scenes described in yaml files.
- - Replay Webrender recordings.
+ - Replay WebRender recordings.
 
 This tool is under the [wrench](wrench/) directory in this repository.
 ```cargo run --help``` in the wrench directory to see more information about how to use this tool.
 
 ## apitrace
 
-Seems to work out of the box, at least with simple webrender test cases.
+Seems to work out of the box, at least with simple WebRender test cases.
 
 Project page: https://github.com/apitrace/apitrace
 
