@@ -29,7 +29,7 @@ WebRender debugging and testing tool
  - Live-editing of scenes described in yaml files.
  - Replay WebRender recordings.
 
-This tool is under the [wrench](wrench/) directory in this repository.
+This tool is under the [wrench](https://github.com/servo/webrender/tree/master/wrench) directory in this repository.
 ```cargo run --help``` in the wrench directory to see more information about how to use this tool.
 
 ## apitrace
