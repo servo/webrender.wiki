@@ -10,7 +10,7 @@
   - setting root pipeline/display list (DL)
   - scrolling and property animation
 
-When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary) to RB.
+When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary - controlled by a cargo feature) to RB.
 
 `RenderBackend`:
   - owns `ResourceCache`, which in turn owns `TextureCache`
@@ -21,7 +21,7 @@ When issuing commands through `RenderApi`, they get serialized and sent over the
 
 ## Render Pass
 
-All the work in a produced `Frame` is based off a task tree. This tree is composed by the **RB** and flattened out into passes before sending to the `Renderer`. A `RenderPass`:
+All the work in a produced `Frame` is based off a task tree. This tree is composed by the RB and flattened out into passes before sending to the `Renderer`. A `RenderPass`:
   - has list of tasks that are independent of each other
   - all these tasks depend on some tasks in the previous pass
   - is rendered into a [texture array](https://www.khronos.org/opengl/wiki/Array_Texture) layer by layer. The previous pass's texture is seen as `sCache` texture sampler.
