@@ -1,16 +1,16 @@
 ## Overview
 
-`Renderer::new()` creates the WebRender (**WR**) instance with the following components:
-  - `RenderBackend` (**RB**). It's not returned from the function, but instead put to work in a separate thread and communicate via messages with the following objects.
+`Renderer::new()` creates the WebRender (WR) instance with the following components:
+  - `RenderBackend` (RB). It's not returned from the function, but instead put to work in a separate thread and communicate via messages with the following objects.
   - `RenderApiSender`, needed to produce `RenderApi` instances, each with a unique namespace.
   - `Renderer` owns the graphics context and does the actual rendering.
 
-`RenderApi` is the front-end API to **WR**, it has methods for:
+`RenderApi` is the front-end API to WR, it has methods for:
   - resource management
-  - setting root pipeline/display list (**DL**)
-  - scrolling
+  - setting root pipeline/display list (DL)
+  - scrolling and property animation
 
-When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary) to **RB**.
+When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary) to RB.
 
 `RenderBackend`:
   - owns `ResourceCache`, which in turn owns `TextureCache`
@@ -34,6 +34,6 @@ Let's take the blur filter for example. Considering the source of the blur store
 
   1. `RenderTask` gets created in `ScreenTile::compile()` and put into the tree with the root of `CompiledScreenTile::main_render_task`.
   2. `CompiledScreenTile::build()` is given a `Vec<RenderPass>`, and it starts calling `RenderTask::assign_to_passes`. The topmost tasks going to the last pass, their children going to the one below it, and so forth. We assume (and guarantee) that the number of passes equals to the depth of the tree. Tasks end up being stored in `RenderPass::tasks`.
-  3. The `Frame` containing our render passes is being sent to the `Renderer`.
+  3. RB composes a `Frame` containing our render passes and sends it to the `Renderer`.
   4. `RenderPass::build` creates render targets if needed for the tasks storage allocation and calls `RenderTarget::add_task`, which dissects the task to be consumed by one of the batchers: Alpha, Clip, or Blur.
   5. `Renderer::draw_target` goes through the batchers and issues the specific draw calls.
