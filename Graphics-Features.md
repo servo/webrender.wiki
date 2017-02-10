@@ -25,6 +25,9 @@ The textures are updated every frame and are multi-buffered in order to avoid GP
 ## Depth testing
 
 Depth testing allows us to avoid executing the fragment shading on pixels that are behind known opaque primitives.
+The general idea is to first render opaque primitives (mostly) front to back with depth test and write enabled, and render transparent back to front with depth test enabled (no need to write to the z-buffer in the transparent pass, though).
+
+This helps a lot with reducing overdraw which affects performance significantly.
 
 ## Texture sampling
 
