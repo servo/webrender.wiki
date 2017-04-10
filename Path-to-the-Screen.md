@@ -62,7 +62,21 @@ We recalculate the clip/scroll groups and nodes, compute the visibility of stack
 
 All the missing data, like the contents of images being loaded, or rasterized glyphs, is requested simultaneously and then waited upon during the `build` procedure. Some primitives need a separate update pass in order to patch the bits of data that depended on the unknowns during the previous phases, this is done in `resolve_primitives`, e.g. texture IDs and GPU rectangles.
 
-The result of `build()` is a single root render task. You can read more about those on the [Life of a Task](https://github.com/servo/webrender/wiki/Life-of-a-Task) page.
+The function of `build()` is to build a single root render task. When primitives are registered there, they get added to the relevant batchers, which split the primitives into homogeneous groups and lay out the unique data sequentially, allowing for many original primitives to be drawn in just a few batched render calls.
+
+Some stacking contexts establish a composite operation, meaning that some processing of the temporary render result need to occur. For example, a context may need to be alpha-blended on top of the already rendered items, or it mixes two other contexts in a specific way.
+
+You can find more information about the task lifetime on the [Life of a Task](https://github.com/servo/webrender/wiki/Life-of-a-Task) page.
+
+### Depth-sorting
+
+Most of the primitives end up in one of 2 rendering groups: opaque and transparent. We consider the Z index to correspond to the order a primitive came in with, so that primitives added later will be drawn behind.
+
+First, opaque primitives are drawn with Z testing and writing, in the order from front to back. This allows the rasterizer to quickly skip pixels already covered by preceding primitives. We strive to draw as much as possible in the opaque pass.
+
+Secondly, transparent primitives are drawn with Z testing only, in the order from back to front. This is where we can get alpha blending as well as overdraw, depending on the efficiency of the opaque pass.
+
+One of the optimizations that we do is - splitting a simple rounded cornered rectangle into the opaque one and a number of smaller transparent ones. This allows filling more screen space in the opaque pass and improve the shading performance of a document.
 
 ### Assigning to render passes
 
@@ -98,4 +112,53 @@ st = clamp(st, vStRect.xy, vStRect.zw);
 
 ## Renderer
 
-Our layers have a fixed size of 1024x1024 (or the screen size, if it's smaller), and after traversing the task tree we can safely allocate the required depth of this layered target.
+The renderer receives a `RendererFrame` object from RB, which contains a list of `RenderPass` objects and all the GPU data that needs to be consumed by the passes.
+
+Texture cache also provides a list of requests to update chunks of the cached textures. We go through these requests in `update_texture_cache` and issue GPU commands to upload data into the textures.
+
+The render passes know how much target space they need, and the tasks have already been assigned exact rectangles to render to. All that the `Renderer` needs to do is actually allocating the texture space on the GPU and clearing it. This is the first thing happening in `draw_tile_frame`, after which we go through the actual batches in the pass and issue corresponding instanced draw call with the right shaders by calling `draw_instanced_batch`.
+
+### Fetching primitive data
+
+Essential instance data (that differentiates one instance from another in an instanced draw call) is provided via instanced vertex attributes: `aGlobalPrimId`, `aPrimitiveAddress`, `aTaskIndex`, etc.
+
+The first thing a vertex shader typically does is reading that instance data into `PrimitiveInstance` struct.
+
+Then, the `Primitive` is composed by fetching the relevant data from the layer storage, clip areas, geometry, and others:
+```glsl
+Primitive load_primitive_custom(PrimitiveInstance pi) {
+    Primitive prim;
+
+    prim.layer = fetch_layer(pi.layer_index);
+    prim.clip_area = fetch_clip_area(pi.clip_task_index);
+    prim.task = fetch_alpha_batch_task(pi.render_task_index);
+
+    PrimitiveGeometry pg = fetch_prim_geometry(pi.global_prim_index);
+    prim.local_rect = pg.local_rect;
+    prim.local_clip_rect = pg.local_clip_rect;
+
+    prim.prim_index = pi.specific_prim_index;
+    prim.sub_index = pi.sub_index;
+    prim.user_data = pi.user_data;
+    prim.z = float(pi.z);
+
+    return prim;
+```
+
+Some vertex shaders then fetch more specific GPU data from the texture storages, e.g. gradients, dependent tasks, glyphs, etc. Most of the actual transformation work is done in `write_vertex`, which is defined in `prim_shared.glsl`.
+
+Each shader may have different variants depending on the features passed in during shader linking. WR prepends the shader code with the feature declarations before passing the code for linking.
+
+`WR_FEATURE_TRANSFORM`, for example assumes the layer transform is no longer axis-aligned, and provides `write_transform_vertex` alternative to `write_vertex`. The client is also expected to call `init_transform_fs` from the fragment shader to obtain the transparency value, which depends on whether the pixel is on the transformed primitive or not.
+
+`WR_FEATURE_CLIP` computes the coordinate of a pixel within the clip task in `write_clip`, if there is any. Consequent `do_clip()` call from the fragment shader returns the clip transparency value. A special task index is reserved for non-clipped primitives, which `write_clip` recognizes.
+
+### Generating clip masks
+
+A primitive may be associated with multiple clip items, which can be image masks or rounded corners. The way we combine these clips is not trivial.
+
+First, we intersect all of the clip items and find out the bounding box of the intersection. The space for this box is allocated in the render target space, from `A8` format heap, and a dependent clip task is created to fill it up.
+
+Considering that the target box is filled with the value of `1`, we draw each clip instance into this box, so that the vertex shader ensures that the whole box is covered. The resulting values from the pixel shader (`0` for transparent, `1` for opaque) are then multiplicatively blended on top of the previous contents of this intersection box. The shaders used for clip rendering start with "cs_clip_*" prefix.
+
+As a result, the box contains alpha values for individual pixels of the resulting image. The actual pixel shader, when drawing a primitive, then checks if its coordinate has an associated value from the clip task, and either reads it to produce the final alpha, or assumes full transparency if it's outside.
