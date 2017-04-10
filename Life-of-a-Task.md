@@ -1,16 +1,6 @@
 ## Overview
 
-`Renderer::new()` creates the WebRender (WR) instance with the following components:
-  - `RenderBackend` (RB). It's not returned from the function, but instead put to work in a separate thread and communicate via messages with the following objects.
-  - `RenderApiSender`, needed to produce `RenderApi` instances, each with a unique namespace.
-  - `Renderer` owns the graphics context and does the actual rendering.
-
-`RenderApi` is the front-end API to WR, it has methods for:
-  - resource management
-  - setting root pipeline/display list (DL)
-  - scrolling and property animation
-
-When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary - controlled by a cargo feature) to RB.
+Please refer to [Path to Screen](https://github.com/servo/webrender/wiki/Path-to-the-Screen#initializing-and-providing-the-data) for the detailed initialization sequence description.
 
 `RenderBackend`:
   - owns `ResourceCache`, which in turn owns `TextureCache`
