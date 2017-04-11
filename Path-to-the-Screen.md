@@ -7,7 +7,7 @@ In this document, we'll describe the path WR (short for WebRender) takes to get 
   - `RenderApiSender`, needed to produce `RenderApi` instances, each with a unique namespace.
   - `Renderer` owns the graphics context and does the actual rendering.
 
-When issuing commands through `RenderApi`, they get serialized and sent over the IPC channel (not necessary through the IPC boundary - controlled by a cargo feature) to RB.
+When issuing commands through `RenderApi`, they get serialized and sent over a channel (IPC channel in Servo, MPSC channel in Gecko) to the RenderBackend.
 
 ### Resource management
 
@@ -27,7 +27,7 @@ When calling `generate_frame`, the user can provide a list of new values for the
 
 ## Render Backend (RB)
 
-The backend listens to the user commands (issued via `RenderApi`) via an IPC channel. It's task is to process the data from the representation the user sees it to the one GPU can consume directly in order to draw it on screen. The result of the process is a `Frame` object that gets sent to the `Renderer`.
+The backend listens to the user commands (issued via `RenderApi`) via a channel. It's task is to process the data from the representation the user sees it to the one GPU can consume directly in order to draw it on screen. The result of the process is a `Frame` object that gets sent to the `Renderer`.
 
 Threading of the backend, or even its existence is opaque to the user. It's currently running in a separate thread, but we may transition towards a thread pool with some sort of a job system in the future.
 
@@ -40,7 +40,7 @@ The data is provided in a form of a tree, where nodes are stacking contexts and 
 
 #### Primitive Store (PS)
 
-PS contains all the information about actual primitives. On CPU side, it knows about bounding rectangles, common meta-data, as well as specific bits of information for text runs, images, gradients, etc. Meta-data hooks up each primitive with the relevant clip information, CPU & GPU primitive indices, GPU data addresses, and required render tasks.
+PS contains all the information about actual primitives. On the CPU side, it knows about bounding rectangles, common meta-data, as well as specific bits of information for text runs, images, gradients, etc. Meta-data hooks up each primitive with the relevant clip information, CPU & GPU primitive indices, GPU data addresses, and required render tasks.
 
 On the GPU side, the data is split into:
   - _geometry_ - contains actual rectangle shapes and clipping bounds.
