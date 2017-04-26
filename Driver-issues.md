@@ -4,7 +4,7 @@
 - Workaround: Not use structs for varyings.
 - OS: Windows (GL and ANGLE)
 - Vendors: Intel
-- Driver versions: ???
+- Driver versions: NVIDIA 381.65, ???
 - See also: [Issue#1136](https://github.com/servo/webrender/issues/1136)
 
 ### [Servo#13953](https://github.com/servo/servo/issues/13953) - Mac glsl compiler bug.
