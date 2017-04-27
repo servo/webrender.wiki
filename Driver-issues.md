@@ -22,6 +22,6 @@
 - Driver versions: ???
 
 ### [#105](https://github.com/servo/webrender/issues/105) - Inset shadow with border radius crash
- - Cf. issue, accidentally fixed, we don't know how.
+ - Workaround: issue, accidentally fixed, we don't know how.
  - OS: Mac
 
