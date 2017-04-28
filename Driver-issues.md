@@ -3,7 +3,7 @@
 - Description: Using varying structs can cause shader errors.
 - Workaround: Not use structs for varyings.
 - OS: Windows (GL and ANGLE)
-- Vendors: Intel
+- Vendors: Intel, Nvidia
 - Driver versions: NVIDIA 381.65, ???
 - See also: [Issue#1136](https://github.com/servo/webrender/issues/1136)
 
@@ -25,3 +25,8 @@
  - Workaround: issue, accidentally fixed, we don't know how.
  - OS: Mac
 
+###[#650](https://github.com/servo/webrender/issues/650) - Terrible performance of sub-texture uploads on some mobile devices.
+ - Description: glTexSubImage is extremely slow on some devices (usually old ones).
+ - Workaround: None (maybe driver blocklist?).
+ - OS: Android
+ - Devices: SGX540, SGX530, Adreno200, Adreno205, (...)
