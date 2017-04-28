@@ -25,7 +25,7 @@
  - Workaround: issue, accidentally fixed, we don't know how.
  - OS: Mac
 
-###[#650](https://github.com/servo/webrender/issues/650) - Terrible performance of sub-texture uploads on some mobile devices.
+### [#650](https://github.com/servo/webrender/issues/650) - Terrible performance of sub-texture uploads on some mobile devices.
  - Description: glTexSubImage is extremely slow on some devices (usually old ones).
  - Workaround: None (maybe driver blocklist?).
  - OS: Android
