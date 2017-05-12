@@ -32,37 +32,7 @@
  - OS: Android
  - Devices: SGX540, SGX530, Adreno200, Adreno205, (...)
 
-## Driver gotchas
-
-### [#1242](https://github.com/servo/webrender/pull/1242) - Shader compilation performance
- - Description: Some shader compilers appear to aggressively inline some function calls, likely generating verbose internal representation of the code which causes compile times to go up.
- - OS: ??
- - Workaround: The following pattern:
-```C
-switch (foo) {
-    case bar:
-        do_the_thing(1);
-        break;
-    case baz:
-        do_the_thing(2);
-        break;
-    default:
-        do_the_thing(0);
-        break;
-}
-```
-
-Can be re-written into:
-
-```C
-int param = 0;
-switch (foo) {
-    case bar:
-        param = 1;
-        break;
-    case baz:
-        param = 2;
-        break;
-}
-do_the_thing(param);
-```
+### [#1242](https://github.com/servo/webrender/pull/1242) - LLVM hang during shader compilation
+ - Description: Heavy inlining of the shader code may cause a hangup in llvmpipe.
+ - Workaround: Move function invocations outside of the `switch/case` arms.
+ - OS: Any
