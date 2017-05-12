@@ -46,8 +46,8 @@ switch foo
     case baz:
         do_the_thing(2);
         break;
-    case fun:
-        do_the_thing(3);
+    default:
+        do_the_thing(0);
         break;
 }
 ```
@@ -62,9 +62,6 @@ switch foo
         break;
     case baz:
         param = 2;
-        break;
-    case fun:
-        param = 3;
         break;
 }
 do_the_thing(param);
