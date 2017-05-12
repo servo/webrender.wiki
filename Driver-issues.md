@@ -1,3 +1,4 @@
+## Driver bugs
 
 ### [#1157](https://github.com/servo/webrender/issues/1157) - Varying structs
 - Description: Using varying structs can cause shader errors.
@@ -30,6 +31,8 @@
  - Workaround: None (maybe driver blocklist?).
  - OS: Android
  - Devices: SGX540, SGX530, Adreno200, Adreno205, (...)
+
+## Driver gotchas
 
 ### [#1242](https://github.com/servo/webrender/pull/1242) - Shader compilation performance
  - Description: Some shader compilers appear to aggressively inline some function calls, likely generating verbose internal representation of the code which causes compile times to go up.
