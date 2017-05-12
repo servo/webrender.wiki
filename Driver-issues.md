@@ -30,3 +30,39 @@
  - Workaround: None (maybe driver blocklist?).
  - OS: Android
  - Devices: SGX540, SGX530, Adreno200, Adreno205, (...)
+
+### [#1242](https://github.com/servo/webrender/pull/1242) - Shader compilation performance
+ - Description: Some shader compilers appear to aggressively inline some function calls, likely generating verbose internal representation of the code which causes compile times to go up.
+ - OS: ??
+ - Workaround: The following pattern:
+```C
+switch foo
+    case bar:
+        do_the_thing(1);
+        break;
+    case baz:
+        do_the_thing(2);
+        break;
+    case fun:
+        do_the_thing(3);
+        break;
+}
+```
+
+Can be re-written into:
+
+```C
+int param = 0;
+switch foo
+    case bar:
+        param = 1;
+        break;
+    case baz:
+        param = 2;
+        break;
+    case fun:
+        param = 3;
+        break;
+}
+do_the_thing(param);
+```
