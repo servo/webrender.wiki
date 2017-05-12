@@ -39,7 +39,7 @@
  - OS: ??
  - Workaround: The following pattern:
 ```C
-switch foo
+switch (foo) {
     case bar:
         do_the_thing(1);
         break;
@@ -56,7 +56,7 @@ Can be re-written into:
 
 ```C
 int param = 0;
-switch foo
+switch (foo) {
     case bar:
         param = 1;
         break;
