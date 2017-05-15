@@ -33,6 +33,6 @@
  - Devices: SGX540, SGX530, Adreno200, Adreno205, (...)
 
 ### [#1242](https://github.com/servo/webrender/pull/1242) - LLVM hang during shader compilation
- - Description: Heavy inlining of the shader code may cause a hangup in llvmpipe.
+ - Description: Heavy inlining of the shader code may cause a hangup in llvmpipe. Note: while this appears to be particularly bad in llvmpipe, other shader compilers are noticeably affected.
  - Workaround: Move function invocations outside of the `switch/case` arms.
  - OS: Any
