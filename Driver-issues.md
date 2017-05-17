@@ -36,3 +36,10 @@
  - Description: Heavy inlining of the shader code may cause a hangup in llvmpipe. Note: while this appears to be particularly bad in llvmpipe, other shader compilers are noticeably affected.
  - Workaround: Move function invocations outside of the `switch/case` arms.
  - OS: Any
+
+### [#1251](https://github.com/servo/webrender/issues/1251) - returning with struct constructor
+  - Description: a GLSL return statement with a heavy struct constructor fails to compile
+  - Workaround: move the construction outside of the return
+  - OS: Windows
+  - Vendor: Intel
+  - Driver versions: Intel HD ???
