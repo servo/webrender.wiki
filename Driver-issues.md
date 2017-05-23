@@ -43,3 +43,8 @@
   - OS: Windows
   - Vendor: Intel
   - Driver versions: Intel HD ???
+
+### [#1285](https://github.com/servo/webrender/pull/1285) - declarations in switch cases
+  - Description: delcrations inside a `case` arm of a `switch` statement confuse the shader compiler. This also applies to ternary operators, which don't appear to be declarations but are actually expanded with the use of [temporary variables](https://github.com/google/angle/blob/d7b1ab5893953b97fe5dc1b3087a9b4b50ec45ee/src/compiler/translator/UnfoldShortCircuitToIf.cpp#L139) by Angle.
+  - Workaround: wrap the `case` handling code into curly `{` braces `}` as a block.
+  - OS: Any
