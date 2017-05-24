@@ -32,6 +32,7 @@ Per frame:
 How can we improve this?
 ------------------------
 
+* The only work we do up front is building the clip-scroll tree, and getting the local rects for each primitive, so that we can do the initial visibility pass.
 * Make the GPU stores act as an LRU cache - they only hold the last few frames worth of visible primitive data.
 * We update the GPU stores incrementally (via unsynchronized / fenced map buffer perhaps) - save copy time, upload time.
 * We defer all the work of creating the GPU structs for each item up front. Instead, they are built on demand as items become (a) visible and (b) are not in the GPU caches.
