@@ -45,10 +45,15 @@
   - Driver versions: Intel HD ???
 
 ### [#1285](https://github.com/servo/webrender/pull/1285) - declarations in switch cases
-  - Description: delcrations inside a `case` arm of a `switch` statement confuse the shader compiler. This also applies to ternary operators, which don't appear to be declarations but are actually expanded with the use of [temporary variables](https://github.com/google/angle/blob/d7b1ab5893953b97fe5dc1b3087a9b4b50ec45ee/src/compiler/translator/UnfoldShortCircuitToIf.cpp#L139) by Angle.
+  - Description: declarations inside a `case` arm of a `switch` statement confuse the shader compiler. This also applies to ternary operators, which don't appear to be declarations but are actually expanded with the use of [temporary variables](https://github.com/google/angle/blob/d7b1ab5893953b97fe5dc1b3087a9b4b50ec45ee/src/compiler/translator/UnfoldShortCircuitToIf.cpp#L139) by Angle.
   - Workaround: wrap the `case` handling code into curly `{` braces `}` as a block.
   - OS: Any
 
 ### [#1395](https://github.com/servo/webrender/pull/1395) - TODO
 
 ### [#1403](https://github.com/servo/webrender/pull/1403) - TODO
+
+### [#1260](https://github.com/servo/webrender/issue/1260) - Broken GL context reports max texture size equal to zero.
+  - Description: A maximum texture size of zero is reported which causes webrender to hit an assertion as soon as a it decides to allocate a page for the texture cache.
+  - Workaround: (TODO) detect this during initialization and cancel the initialization with a meaningful error message.
+  - configurations: Some versions of the proprietary nvidia driver on linux (TODO: need details).
