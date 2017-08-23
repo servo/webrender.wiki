@@ -56,4 +56,13 @@
 ### [#1260](https://github.com/servo/webrender/issue/1260) - Broken GL context reports max texture size equal to zero.
   - Description: A maximum texture size of zero is reported which causes webrender to hit an assertion as soon as a it decides to allocate a page for the texture cache.
   - Workaround: Detect this during initialization and cancel the initialization with a meaningful error message.
-  - configurations: Some versions of the proprietary nvidia driver on linux (TODO: need details).
+  - Configurations: Some versions of the proprietary nvidia driver on linux (TODO: need details).
+
+### [#1601](https://github.com/servo/webrender/issues/1601) - GPR limit exceeded (shader requiring too many registers).
+  - Description: Shader compilation fails with error log:
+```
+EE r600_shader.c:3661 r600_shader_from_tgsi - GPR limit exceeded - shader requires 305 registers
+EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
+```
+  - Configurations: Radeon HD 2400 XT running Mesa 17.1.6 on Linux
+
