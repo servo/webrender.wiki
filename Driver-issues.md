@@ -66,3 +66,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ```
   - Configurations: Radeon HD 2400 XT running Mesa 17.1.6 on Linux
 
+### [#1694](https://github.com/servo/webrender/issues/1694) - `texelFetchOffset` is very buggy on some Android GPUs.
+ - Description: See https://bugs.chromium.org/p/chromium/issues/detail?id=642605
+ - Workaround: rewrite `texelFetchOfsset` to `texelFetch`.
+ - OS: Android
+ - Devices: Google Pixel, Nexus 6, (...)
