@@ -10,8 +10,7 @@ These are a few useful resources for hacking on WebRender.
 
 * https://open.gl/ — modern OpenGL tutorial
 * https://www.opengl.org/wiki/ — very useful resource for exhaustive explanations of OpenGL features
-
-The chromium/blink developers already try to use the gpu for drawing, see [here](https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome) some documentation of their implementation. 
+* The chromium/blink developers already try to use the gpu for drawing, see [here](https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome) some documentation of their implementation. 
 
 # Useful tools
 
