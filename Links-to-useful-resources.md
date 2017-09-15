@@ -17,10 +17,7 @@ Here is a list of useful tools to work on or with WebRender.
 
 ## overlay debugging
 
-The ```RendererOption``` struct has two boolean fields which can be used to add some debugging information on top of the rendered content:
-
- - ```debug``` shows the tiles and the number of primitive affecting each tile.
- - ```enable_profiler``` to display some coarse profiling information as well as the number of frames per seconds, number of batches, etc.
+The ```RendererOption``` struct has a set of flags that can be set to enable displaying various debugging information on top of the rendered content. These can be toggled with keyborad shortcuts when running wrench or the examples (See the keyboard input handling code in [wrench/main.rs](https://github.com/servo/webrender/blob/master/wrench/src/main.rs)).
 
 ## wrench
 
@@ -32,9 +29,24 @@ WebRender debugging and testing tool
 This tool is under the [wrench](https://github.com/servo/webrender/tree/master/wrench) directory in this repository.
 ```cargo run --help``` in the wrench directory to see more information about how to use this tool.
 
+## WebRender debug server
+
+When compiled with the "debugger" feature flag, WebRender starts up a debug server that can be accessed with a browser. The web interface allows toggling overlay debugging information and visualizing useful information such as the display list, and batches.
+
+example:
+
+```bash
+# go to wrench's directory
+cd wrench
+# show one of the test files with the debug server enabled
+cargo run show reftests/image/tile-size.yaml --features 'webrender/debugger'
+# show the web interface
+firefox ../debugger/index.html
+```
+
 ## apitrace
 
-Seems to work out of the box, at least with simple WebRender test cases.
+Works out of the box.
 
 Project page: https://github.com/apitrace/apitrace
 
