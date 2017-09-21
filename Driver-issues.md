@@ -71,3 +71,10 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: rewrite `texelFetchOfsset` to `texelFetch`.
  - OS: Android
  - Devices: Google Pixel, Nexus 6, (...)
+
+### [#1728](https://github.com/servo/webrender/issues/1728) - shader compiler bug
+ - Description: `bvec2(glyph_index % 2 == 1)`
+ - Workaround: `bvec2(glyph_index % 2 != 0)`
+ - OS: macOS, ???
+ - Vendor: Intel
+ - Driver versions: Intel HD Graphics 530, 550, ???
