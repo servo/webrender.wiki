@@ -78,3 +78,10 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - OS: macOS, ???
  - Vendor: Intel
  - Driver versions: Intel HD Graphics 530, 550, ???
+
+### [#1810](https://github.com/servo/webrender/pull/1810) - Incorrect integer arithmetic in shader on Mac under certain conditions.
+ - Description: ???
+ - Workaround: Move the integer arithmetic to the caller of the function where the problem was occurring.
+ - OS macOS, ???
+ - Vendor: Intel
+ - Driver versions: Intel HD graphics 530, ???
