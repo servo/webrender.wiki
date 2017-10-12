@@ -1,6 +1,6 @@
 ## The process of updating WebRender
 
-This process is described in [README.webrende](http://searchfox.org/mozilla-central/source/gfx/doc/README.webrender) in mozilla-central.
+This process is described in [README.webrender](http://searchfox.org/mozilla-central/source/gfx/doc/README.webrender) in mozilla-central.
 
 ## Create a YAML testcase from an HTML testcase as rendered in Firefox
 
