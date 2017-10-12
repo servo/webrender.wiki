@@ -41,7 +41,7 @@ $ cargo run --release -- show --list-resources yaml_frames/frame-14.yaml
 ```
 This will dump out the names of required external resource files to the console. Now you can do some more manual work to actually copy those files over to a separate directory which you then zip up.
 
-It would be nice to have a command that automatically creates such a packaged zip file for a given frame, but it doesn't exist yet.
+It would be nice to have a command that automatically creates such a packaged zip file for a given frame, but such a command doesn't exist yet.
 
 ## Test shader changes in Firefox without recompiling
 
