@@ -32,3 +32,13 @@ $ cargo run --release -- show yaml_frames/frame-14.yaml
 ```bash
 $ cargo run --release -- -p 1 show yaml_frames/frame-14.yaml
 ```
+
+## Gather the resource files for one specific frame
+
+If you've followed the steps above, and you end up with a YAML testcase that requires external resources (fonts or images), you may want to create a zip file that contains the YAML file along with just the required resources. You could go through the YAML by hand and find out which resource files you need, but there's a slightly easier way using the `--list-resources` argument of the `show` command:
+```bash
+$ cargo run --release -- show --list-resources yaml_frames/frame-14.yaml
+```
+This will dump out the names of required external resource files to the console. Now you can do some more manual work to actually copy those files over to a separate directory which you then zip up.
+
+It would be nice to have a command that automatically creates such a packaged zip file for a given frame, but it doesn't exist yet.
