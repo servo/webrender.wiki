@@ -47,4 +47,4 @@ It would be nice to have a command that automatically creates such a packaged zi
 
 Firefox supports an environment variable called `WR_RESOURCE_PATH` which can be set to a path.
 
-This allows easier testing of shader changes. If you point this environment variable at your gfx/webrender/res/ directory, the shaders will be read from that directory when Firefox is launched, so you can test shader changes just by restarting Firefox and don't need to recompile. 
+This allows easier testing of shader changes. If you point this environment variable at your `gfx/webrender/res/` directory, the shaders will be read from that directory when Firefox is launched, so you can test shader changes just by restarting Firefox and don't need to recompile. 
