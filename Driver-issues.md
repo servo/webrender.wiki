@@ -84,3 +84,10 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: Pass/store some values as floats and cast them to integers or move pieces of the code until the "right circumstances go away".
  - Vendor: Intel
  - Driver versions: Intel HD graphics 530, ???
+
+### [#1939](https://github.com/servo/webrender/issues/1939) - ???
+ - Description: Maybe a GLSL compiler error with nested struct constructors `Foo(Bar(..))` (TODO: check).
+ - Workaround: ???
+ - Vendor: Intel
+ - OS: ???
+ - Driver versions: Intel HD Graphics 530 version 22.20.16.4735, ???
