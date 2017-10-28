@@ -89,5 +89,5 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: Maybe a GLSL compiler error with nested struct constructors `Foo(Bar(..))` (TODO: check).
  - Workaround: ???
  - Vendor: Intel
- - OS: ???
+ - OS: Windows 10 Fall Creators Update x64
  - Driver versions: Intel HD Graphics 530 version 22.20.16.4735, ???
