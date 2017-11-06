@@ -37,12 +37,12 @@
  - Workaround: Move function invocations outside of the `switch/case` arms.
  - OS: Any
 
-### [#1251](https://github.com/servo/webrender/issues/1251) - returning with struct constructor
+### [#1251](https://github.com/servo/webrender/issues/1251), [#1939](https://github.com/servo/webrender/issues/1939) - returning with struct constructor
   - Description: a GLSL return statement with a heavy struct constructor fails to compile
   - Workaround: move the construction outside of the return
-  - OS: Windows
+  - OS: Windows 10 Fall Creators Update x64, other?
   - Vendor: Intel
-  - Driver versions: Intel HD ???
+  - Driver versions: Intel HD Graphics 530 version 22.20.16.4735, other?
 
 ### [#1285](https://github.com/servo/webrender/pull/1285) - declarations in switch cases
   - Description: declarations inside a `case` arm of a `switch` statement confuse the shader compiler. This also applies to ternary operators, which don't appear to be declarations but are actually expanded with the use of [temporary variables](https://github.com/google/angle/blob/d7b1ab5893953b97fe5dc1b3087a9b4b50ec45ee/src/compiler/translator/UnfoldShortCircuitToIf.cpp#L139) by Angle.
@@ -84,10 +84,3 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: Pass/store some values as floats and cast them to integers or move pieces of the code until the "right circumstances go away".
  - Vendor: Intel
  - Driver versions: Intel HD graphics 530, ???
-
-### [#1939](https://github.com/servo/webrender/issues/1939) - ???
- - Description: Maybe a GLSL compiler error with nested struct constructors `Foo(Bar(..))` (TODO: check).
- - Workaround: ???
- - Vendor: Intel
- - OS: Windows 10 Fall Creators Update x64
- - Driver versions: Intel HD Graphics 530 version 22.20.16.4735, ???
