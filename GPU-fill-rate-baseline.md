@@ -1,6 +1,20 @@
 An ideal web-page is rendered by shading each pixel exactly once with no work done by the shader. We can estimate this case by drawing a full-screen rectangle and capturing the GPU time, which is what [gl-bench](https://github.com/kvark/gl-bench) tool does.
 
-On this page, we are going to collect different numbers (in millisecond time) reported by the tool:
+On this page, we are going to collect different numbers reported by the tool. Numbers are in milliseconds, they measure GPU time of drawing a full-screen quad into RGBA8 color and D24 depth.
+
+| System      | Driver | Renderer | Resolution | HiDPI | Full-screen | Mega-pixel |
+| ----------- | ------ | -------- | ---------- | ----- | ------------ | ------------------ |
+| Linux/GLX   | Mesa 17.2.2 | Intel(R) HD 4600 (Haswell, 0x412) | 3840x2160 | ? | ?? | ?? |
+| Linux/GLX   | Mesa 17.2.4 | Intel(R) HD Graphics 520 (Skylake GT2) | 2560x1440 | ? | ?? | ?? |
+| Windows7    | 21.19.407.0 | Radeon (TM) RX 480 Graphics | 1920x1080 | ? | ?? | ?? |
+| Windows10   | 23.21.13.8813 | NVIDIA GeForce GTX 960 | 1920x1080 | ? | ?? | ?? |
+| Windows10   | 23.21.13.8813 | NVIDIA GeForce GTX 1070 | 1920x1080 | ? | ?? | ?? |
+| macOS 10.12 | 10.12.6 | Intel(R) HD Graphics 530 (Skylake GT2) | 2880x1686 | ? | ?? | ?? |
+| macOS 10.12 | 10.12.6 | AMD Radeon Pro 460 | 2880x1686 | ? | ?? | ?? |
+
+
+
+### Old table data (deprecated)
 
 | System      | Driver | Renderer | Resolution | Full-screen | Mega-pixel |
 | ----------- | ------ | -------- | ---------- | ------------ | ------------------ |
