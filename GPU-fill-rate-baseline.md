@@ -2,6 +2,6 @@ An ideal web-page is rendered by shading each pixel exactly once with no work do
 
 On this page, we are going to collect different numbers reported by the tool:
 
-| Device | Resolution | Avg GPU time | Time per megapixel |
-| ------ | ---------- | ------------ | ------------------ |
-| Mesa DRI Intel(R) HD Graphics 520 (Skylake GT2) | 2560x1440 | 0.56 | 0.15 |
+|System     | Device | Resolution | Avg GPU time | Time per megapixel |
+| --------- | ------ | ---------- | ------------ | ------------------ |
+| Linux/GLX | Mesa DRI Intel(R) HD Graphics 520 (Skylake GT2) | 2560x1440 | 0.56 | 0.15 |
