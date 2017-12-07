@@ -4,6 +4,8 @@ On this page, we are going to collect different numbers reported by the tool:
 
 | System      | Driver | Renderer | Resolution | HiDPI | Full-screen | MP fill | MP reject |
 | ----------- | ------ | -------- | ---------- | ----- | ----------- | ------- | --------- |
+| Linux/GLX   | Mesa 17.0.7 | Intel(R) Ivybridge Mobile | 1920x1080 | 1 | 1.60 ms | 772 mcs | 51 mcs |
+| Linux/GLX   | Mesa 17.2.6 | Intel(R) Haswell Mobile | 1366x768 | 1 | 0.54 ms | 512 mcs | 36 mcs |
 | Linux/GLX   | Mesa 17.2.2 | Intel(R) HD 4600 | 3840x2160 | ? | ?? | ?? | ?? |
 | Linux/GLX   | Mesa 17.2.4 | Intel(R) HD Graphics 520 | 2560x1440 | 1 | 0.83 ms | 225 mcs | 16 mcs |
 | Windows7    | 21.19.407.0 | Radeon (TM) RX 480 Graphics | 1920x1080 | ? | ?? | ?? | ?? |
