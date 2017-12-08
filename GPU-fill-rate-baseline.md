@@ -5,6 +5,7 @@ On this page, we are going to collect different numbers reported by the tool:
 | System      | Driver | Renderer | Resolution | HiDPI | Full-screen | MP fill | MP reject |
 | ----------- | ------ | -------- | ---------- | ----- | ----------- | ------- | --------- |
 | Windows 7   | 21.19.407.0 | Radeon (TM) RX 480 Graphics | 1920x1080 | 1 | 0.07 ms | 32 mcs | 6 mcs |
+| windows 10  | 22.19.677.257 | AMD Radeon (TM) R7 360 Series | 1680x1050 | 1 | 0.14 ms | 77 mcs | 16 mcs |
 | Windows 10  | 23.21.13.8813 | GeForce GTX 560 Ti/PCIe/SSE2 | 1920x1080 | 1 | 0.12 ms | 55 mcs | 6 mcs |
 | Windows 10  | 23.21.13.8813 | NVIDIA GeForce GTX 1070 | 1920x1080 | 1 | 0.05ms | 24 mcs | 3 mcs |
 | Linux/GLX   | Mesa 17.0.7 | Intel(R) Ivybridge Mobile | 1920x1080 | 1 | 1.60 ms | 772 mcs | 51 mcs |
