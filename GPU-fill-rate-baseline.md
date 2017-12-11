@@ -7,12 +7,14 @@ On this page, we are going to collect different numbers reported by the tool:
 | Windows 7   | 21.19.407.0 | Radeon (TM) RX 480 Graphics | 1920x1080 | 1 | 0.07 ms | 32 mcs | 6 mcs |
 | windows 10  | 22.19.677.257 | AMD Radeon (TM) R7 360 Series | 1680x1050 | 1 | 0.14 ms | 77 mcs | 16 mcs |
 | Windows 10  | 22.19.677.1 | AMD Radeon (TM) R9 380 Series | 1920x1080 | 1 | 0.14 ms | 65 mcs | 9 mcs |
+| Windows 10  | 23.20.793.0 | Radeon (TM) RX 480 Graphics | 1920x1080 | 1 | 0.07 ms | 35 mcs | 6 mcs |
 | Windows 10  | 23.21.13.8813 | GeForce GTX 560 Ti/PCIe/SSE2 | 1920x1080 | 1 | 0.12 ms | 55 mcs | 6 mcs |
 | Windows 10  | 23.21.13.8813 | NVIDIA GeForce GTX 1070 | 1920x1080 | 1 | 0.05ms | 24 mcs | 3 mcs |
 | Linux/GLX   | Mesa 17.0.7 | Intel(R) Ivybridge Mobile | 1920x1080 | 1 | 1.60 ms | 772 mcs | 51 mcs |
 | Linux/GLX   | Mesa 17.2.6 | Intel(R) Haswell Mobile | 1366x768 | 1 | 0.54 ms | 512 mcs | 36 mcs |
 | Linux/GLX   | Mesa 17.2.4 | Intel(R) HD Graphics 520 | 2560x1440 | 1 | 0.83 ms | 225 mcs | 16 mcs |
 | Linux       | 4.12.0-1-amd-staging | AMD VEGA10 | 1920x1080 | 1 | 0.21 ms | 100 mcs | 19 mcs |
+| Linux       | Mesa 17.2.6 | AMD Radeon (TM) RX 480 Graphics | 1920x1080 | 1 | 0.25 ms | 119 mcs | 26 mcs |
 | Linux       | 384.90 | GeForce GTX 860M/PCIe/SSE2 | 1920x1080 | 1 | 0.17 ms | 84 mcs | 14 mcs |
 | macos 10.12 | 10.12.6 | Intel HD Graphics 4000 | 1440x771 | 1 | 0.33 ms | 297 mcs | 19 mcs |
 | macos 10.12 | 10.12.6 | Intel HD Graphics 4000 | 2880x1685 | 1 | 1.38 ms | 284 mcs | 17 mcs |
