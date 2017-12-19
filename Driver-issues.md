@@ -86,7 +86,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Driver versions: Intel HD graphics 530, ???
 
 ### [pathfinder/#55](https://github.com/pcwalton/pathfinder/pull/55) - Early return condition is never taken on macOS Nvidia
-- Description: Some early return if conditions are never taken when they should be, whether it crops up seems to also depend on control flow later on.
+- **Edit**: This may actually be an instance of https://bugs.chromium.org/p/chromium/issues/detail?id=307751 since the condition did involve a short-circuiting operator.
+- Description: Some early return if conditions are never taken when they should be, whether it crops up seems to also depend on control flow later on. Edit: it might be ones with short-circuiting logical operators.
 - Workaround: Put the condition in a new `bool` variable and use `if(myVar)` instead of putting the condition expression in the if statement.
 - Vendor: Nvidia/Apple
 - Driver versions: Whatever is used for the Nvidia GT 750m in 2014 rMBPs
