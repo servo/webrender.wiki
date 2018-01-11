@@ -98,3 +98,4 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - OS: Windows
  - Vendor: ANGLE.
  - Versions: ??
+ - Upstream fix: https://chromium-review.googlesource.com/c/angle/angle/+/862256
