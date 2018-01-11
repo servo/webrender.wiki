@@ -92,8 +92,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Vendor: Nvidia/Apple
 - Driver versions: Whatever is used for the Nvidia GT 750m in 2014 rMBPs
 
-### [#2280](https://github.com/servo/webrender/pull/2280) - `glTexImage3D` on ANGLE.
+### [#2280](https://github.com/servo/webrender/pull/2280) - Resizing with `glTexImage3D` on ANGLE.
  - Description: ANGLE is confused when calling `glTexImage3D` with similar parameters that the texture already has, causing some elements to flicker.
  - Workaround: Reset the 3d texture contents before resizing.
+ - OS: Windows
  - Vendor: ANGLE.
  - Versions: ??
