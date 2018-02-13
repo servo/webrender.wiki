@@ -99,3 +99,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Vendor: ANGLE.
  - Versions: ??
  - Upstream fix: https://chromium-review.googlesource.com/c/angle/angle/+/862256
+
+### Lack of `default` case in a `switch`
+  - Description: When converting shaders to HLSL with SPIRV-Cross, any switch statement without `default` case fails to compile with error "Not all control paths return a value"
+  - Workaround: Add `default` case.
+  - OS: Windows
+  - Vendor: SPIRV-Cross
