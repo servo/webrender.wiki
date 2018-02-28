@@ -53,7 +53,7 @@
 
 ### [#1403](https://github.com/servo/webrender/pull/1403) - TODO
 
-### [#1260](https://github.com/servo/webrender/issue/1260) - Broken GL context reports max texture size equal to zero.
+### [#1260](https://github.com/servo/webrender/issues/1260) - Broken GL context reports max texture size equal to zero.
   - Description: A maximum texture size of zero is reported which causes webrender to hit an assertion as soon as a it decides to allocate a page for the texture cache.
   - Workaround: Detect this during initialization and cancel the initialization with a meaningful error message.
   - Configurations: Some versions of the proprietary nvidia driver on linux (TODO: need details).
