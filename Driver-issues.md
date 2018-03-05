@@ -105,3 +105,11 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
   - Workaround: Add `default` case.
   - OS: Windows
   - Vendor: SPIRV-Cross
+
+### `textureSize()` in vertex shaders
+- Description: Angle doesn't update the driver metadata about samplers on program change. This metadata has `baseLevel` that is forcefully used in our `textureSize` as Angle's internal workaround for some NVidia hardware. As a result, `baseLevel` may turn out to be garbage, and `textureSize` returns zeroes at best, and crashes the driver at worst.
+- Workaround: Convince Angle that `sCacheXXX` samplers are always used in all shaders.
+- OS: Windows Angle
+- Vendors: Nvidia
+- Versions: ?
+- Upstream fix: https://chromium-review.googlesource.com/c/angle/angle/+/949412
