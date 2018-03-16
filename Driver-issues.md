@@ -115,7 +115,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Upstream fix: https://chromium-review.googlesource.com/c/angle/angle/+/949412
 
 
-### Division by zero on sandybridge in the fragment shader
+### [#2530](https://github.com/servo/webrender/pull/2530) Division by zero on SandyBridge in the fragment shader
 - Description: https://bugzilla.mozilla.org/show_bug.cgi?id=1441025. We were unpremultiplying by dividing by the alpha component, applying a filter and then repremultiplying. It seems like Sandybridge doesn't guarantee that (x/0.)*0. = 0. 
 - Workaround: Don't divide by zero
 - OS: Linux Mesa
