@@ -121,3 +121,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - OS: Linux Mesa
 - Vendors: Intel
 - Versions: ?
+
+### [#2623](https://github.com/servo/webrender/pull/2623) Unused vertex attributes in SPIR-V
+- Description: unused vertex attributes are successfully compiled out by a driver's GLSL compiler. However, this is not the case for GLSL -> SPIRV shader pipelines we are going to use for supporting Vulkan, DX12, and Metal.
+- Workaround: make sure that no vertex attribute declarations present in the shader code by accident/laziness
