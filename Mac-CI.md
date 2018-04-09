@@ -1,8 +1,6 @@
 Mac CI is run via taskcluster on a mac mini machine that we are renting from MacStadium. Below you can find info regarding how the machine was set up. The taskcluster worker is started with ~tcworker/main.sh which just runs the worker with the right environment variables. It will restart the worker (if it crashes) up to 10 times before exiting. At that point somebody has to ssh in to the machine and run main.sh again. It sends warning emails whenever it restarts the worker.
 
-## See also:
-* https://about.gitlab.com/2017/05/15/how-to-use-macstadium-and-gitlab-ci-to-build-your-macos-or-ios-projects/#installing-and-configuring-the-gitlab-runner
-* https://docs.gitlab.com/runner/install/osx.html#installation
+
 
 ## Machine set up
 
@@ -95,3 +93,8 @@ You need to request these scopes on the github repo after installing the Taskclu
 Request from :jonasfj or in #taskcluster
 Example can be seen at https://tools.taskcluster.net/auth/roles/repo%3Agithub.com%2Fstaktrace%2Fwebrender%3A*
 ```
+
+
+## See also:
+* https://about.gitlab.com/2017/05/15/how-to-use-macstadium-and-gitlab-ci-to-build-your-macos-or-ios-projects/#installing-and-configuring-the-gitlab-runner
+* https://docs.gitlab.com/runner/install/osx.html#installation
