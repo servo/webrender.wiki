@@ -1,5 +1,16 @@
 Mac CI is run via taskcluster on a mac mini machine that we are renting from MacStadium. Below you can find info regarding how the machine was set up. The taskcluster worker is started with ~tcworker/main.sh which just runs the worker with the right environment variables. It will restart the worker (if it crashes) up to 10 times before exiting. At that point somebody has to ssh in to the machine and run main.sh again. It sends warning emails whenever it restarts the worker.
 
+The VNC daemon is currently stopped for security reasons. It can be started with
+```
+sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.screensharing.plist
+```
+
+and stopped with
+```
+sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.screensharing.plist
+```
+
+The machine is set to auto login in as tcworker. This is needed to avoid '_RegisterApplication(), FAILED TO establish the default connection to the WindowServer, _CGSDefaultConnection() is NULL.' errors.
 
 
 ## Machine set up
