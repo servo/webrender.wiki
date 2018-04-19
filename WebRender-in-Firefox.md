@@ -67,10 +67,10 @@ There may be multiple scenes/frames if you had multiple windows open (these inst
 
 To replay the capture, checkout WebRender at the commit in wr.txt, and pass the wr-capture directory to wrench:
 
-    ```bash
-    $ cd wrench
-    $ git checkout "$(cat path/to/wr-capture/wr.txt)"
-    $ cargo run --release -- load path/to/wr-capture/
-    ```
+   ```bash
+   $ cd wrench
+   $ git checkout "$(cat path/to/wr-capture/wr.txt)"
+   $ cargo run --release -- load path/to/wr-capture/
+   ```
 
 By default, wrench will ignore the scene and skip directly to the frame. If you wish to make changes to the scene to reduce a bug (which is *much* easier than editing the frame), simply rename or delete the frame.ron so that wrench won't find it, at which point it will fallback to using the scene.ron file.
