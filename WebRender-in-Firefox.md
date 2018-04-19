@@ -49,7 +49,7 @@ Firefox supports an environment variable called `WR_RESOURCE_PATH` which can be 
 
 This allows easier testing of shader changes. If you point this environment variable at your `gfx/webrender/res/` directory, the shaders will be read from that directory when Firefox is launched, so you can test shader changes just by restarting Firefox and don't need to recompile. 
 
-## Creating a Capture of Firefox
+## Create a Capture of Firefox
 
 TL;DR - CTRL+SHIFT+3; wrench load path/to/wr-capture (which should have been dropped in your working directory)
 
@@ -74,3 +74,22 @@ To replay the capture, checkout WebRender at the commit in wr.txt, and pass the 
    ```
 
 By default, wrench will ignore the scene and skip directly to the frame. If you wish to make changes to the scene to reduce a bug (which is *much* easier than editing the frame), simply rename or delete the frame.ron so that wrench won't find it, at which point it will fallback to using the scene.ron file.
+
+## Use the WebRender Debugger
+
+[This section is mostly copied from webrender/debugger/README.md which may be more up to date](https://github.com/servo/webrender/blob/master/debugger/README.md)
+
+WebRender has a live web-based debugger! 
+
+In the Gecko source tree, open ```gfx/webrender_bindings/Cargo.toml``` in a text editor.
+
+Add ```features = ['debugger']``` to the end of the file (in the ```dependencies.webrender``` section).
+
+Vendor the rust dependencies locally for the debugger (we don't want these committed to the repo):
+```./mach vendor rust```
+
+Now, build and run firefox as usual.
+
+Finally, open your browser and open the `debugger/index.html` file found in the WebRender repo. Click Connect and
+the debugger will attempt to connect to WR via websocket.
+
