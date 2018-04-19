@@ -48,3 +48,29 @@ It would be nice to have a command that automatically creates such a packaged zi
 Firefox supports an environment variable called `WR_RESOURCE_PATH` which can be set to a path.
 
 This allows easier testing of shader changes. If you point this environment variable at your `gfx/webrender/res/` directory, the shaders will be read from that directory when Firefox is launched, so you can test shader changes just by restarting Firefox and don't need to recompile. 
+
+## Creating a Capture of Firefox
+
+TL;DR - CTRL+SHIFT+3; wrench load path/to/wr-capture (which should have been dropped in your working directory)
+
+Captures are a more complete replayable dump of WebRender's state than a recording. They include the current "scene", which is the complete tree of display lists for the window (in RON); and the current "frame", which is a dump of WebRender's backend state when rendering that scene. The significance of this is that it makes it more likely to reproduce stateful bugs in WebRender.
+
+To create a capture, simply press CTRL+SHIFT+3 in any Firefox running WebRender. It's recommended that you do this from an instance of Firefox that was launched from the terminal, as the dump will be placed in the current working directory, which may not be a writeable location if launched graphically.
+
+If this works, you should see "Capturing WR state to: wr-capture" in your terminal, and a directory called wr-capture should now be in your working directory. The three most interesting files in this directory will be:
+
+* scene-xxx-yyy.ron -- a captured scene (tree of display lists)
+* frame-xxx-yyy.ron -- the frame for that scene (dump of backend state)
+* wr.txt -- contains which version of WebRender produced the capture (git commit SHA)
+
+There may be multiple scenes/frames if you had multiple windows open (these instructions will assume there's only one).
+
+To replay the capture, checkout WebRender at the commit in wr.txt, and pass the wr-capture directory to wrench:
+
+    ```bash
+    $ cd wrench
+    $ git checkout "$(cat path/to/wr-capture/wr.txt)"
+    $ cargo run --release -- load path/to/wr-capture/
+    ```
+
+By default, wrench will ignore the scene and skip directly to the frame. If you wish to make changes to the scene to reduce a bug (which is *much* easier than editing the frame), simply rename or delete the frame.ron so that wrench won't find it, at which point it will fallback to using the scene.ron file.
