@@ -51,7 +51,10 @@ This allows easier testing of shader changes. If you point this environment vari
 
 ## Create a Capture of Firefox
 
-TL;DR - CTRL+SHIFT+3; wrench load path/to/wr-capture (which should have been dropped in your working directory)
+TL;DR:
+
+* `CTRL+SHIFT+3` 
+* `wrench load path/to/wr-capture` (which should have been dropped in your working directory)
 
 Captures are a more complete replayable dump of WebRender's state than a recording. They include the current "scene", which is the complete tree of display lists for the window (in RON); and the current "frame", which is a dump of WebRender's backend state when rendering that scene. The significance of this is that it makes it more likely to reproduce stateful bugs in WebRender.
 
