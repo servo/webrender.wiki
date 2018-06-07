@@ -28,7 +28,7 @@ WebRender debugging and testing tool
  - Replay WebRender recordings.
 
 This tool is under the [wrench](https://github.com/servo/webrender/tree/master/wrench) directory in this repository.
-```cargo run --help``` in the wrench directory to see more information about how to use this tool.
+```cargo run -- --help``` in the wrench directory to see more information about how to use this tool.
 
 ## WebRender debug server
 
