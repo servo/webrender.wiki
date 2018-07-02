@@ -60,3 +60,11 @@ Project page: https://developer.nvidia.com/linux-graphics-debugger
 Mesa provides some useful environment variables, for example ```INTEL_DEBUG=perf``` adds performance logging to stdout.
 
 See http://www.mesa3d.org/envvars.html for a comprehensive list.
+
+## Profiling with the Gecko profiler
+
+WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the rofiler settings are:
+
+- WRRenderBackend
+- WRSceneBuilder
+- WRWorker
