@@ -130,3 +130,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Description: using varying arrays or matrices works fine for `OpenGL`, `GLSL -> SPIRV -> Vulkan` and `DX12`. But causes an error for `Metal`: `"The vertex function output structure may not include a matrix or array."`
 - Workaround: Don't use matrix or array in vertex output structure.
  
+### [#2864](https://github.com/servo/webrender/pull/2864) - Mac glsl compiler bug with integer comparisons.
+- Description: GLSL compiler produces undefined results when comparing for equality with a reasonably large integer constant.
+- Workaround: in our particular case, replacing "==" with ">=" worked
+- OS: Mac
+- Vendors:Intel
+- Driver versions: Intel Graphics 550, 6100
