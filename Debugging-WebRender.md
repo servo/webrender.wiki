@@ -68,3 +68,12 @@ WebRender in Gecko is compatible with the built-in profiling infrastructure, how
 - WRRenderBackend
 - WRSceneBuilder
 - WRWorker
+
+## Built-in frame capture tool
+
+WebRender has a debugging feature that serializes most of the internal state in a way that can be replayed in wrench (and inspected manually by looking at the generated text files).
+This is integrated in Firefox Nightly and can be used by setting the `ENABLE_WR_RECORDING` environment variable and pressing `Ctrl + SHift + 3`. Upon hitting these keys a folder `wr-capture` will be created in the local directory (if you didn't start Firefox from a terminal, it's most likely in the home folder on Linux).
+
+To replay the capture in wrench, use the `wrench load <capture-path>` command.
+
+Kvark wrote some more info about the tool on [his blog](https://kvark.github.io/webrender/debug/ron/2018/01/23/wr-capture-infra.html).
