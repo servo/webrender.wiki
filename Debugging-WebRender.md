@@ -63,11 +63,14 @@ See http://www.mesa3d.org/envvars.html for a comprehensive list.
 
 ## Profiling with the Gecko profiler
 
-WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the rofiler settings are:
+WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the profiler settings are:
 
 - WRRenderBackend
 - WRSceneBuilder
 - WRWorker
+- Renderer
+
+You can copy and paste the following: `GeckoMain,Compositor,WRRenderBackend,WRSceneBuilder,WRWorker,Renderer`
 
 ## Built-in frame capture tool
 
