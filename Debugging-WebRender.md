@@ -146,3 +146,11 @@ Here you can get a lot of valuable info to use in conjunction with regular debug
   - list of clips affecting an item
   - resulting local/screen rectangles
   - primitive header passed to GPU
+
+## "Show Overdraw" mode
+
+In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:config` is not particularly user friendly when you can't see the text. To add a keyboard shortcut for it, open `about:config`, open the Web Console to get chrome privileged JavaScript, then paste the following:
+
+    !function(){const e="gfx.webrender.debug.show-overdraw",r=Cc["@mozilla.org/preferences-service;1"].getService(Ci.nsIPrefService);window.QueryInterface(Ci.nsIInterfaceRequestor).getInterface(Ci.nsIWebNavigation).QueryInterface(Ci.nsIDocShellTreeItem).rootTreeItem.QueryInterface(Ci.nsIInterfaceRequestor).getInterface(Ci.nsIDOMWindow).addEventListener("keypress",function(n){n.shiftKey&&n.ctrlKey&&"%"===n.key&&r.setBoolPref(e,!r.getBoolPref(e))},!0)}();
+
+This makes Ctrl+Shift+5 toggle "Show Overdraw" mode. Note that you will usually need to have chrome have the focus (for example, by clicking in the URL bar) for this to work.
