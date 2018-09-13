@@ -74,6 +74,10 @@ Mesa provides some useful environment variables, for example ```INTEL_DEBUG=perf
 
 See http://www.mesa3d.org/envvars.html for a comprehensive list.
 
+## LPGPU2
+
+Helpful to track down power usage on Android: https://github.com/codeplaysoftware/LPGPU2-CodeXL
+
 ## Profiling with the Gecko profiler
 
 WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the profiler settings are:
