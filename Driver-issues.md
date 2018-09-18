@@ -142,8 +142,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Workaround: Don't use flat varyings the shaders.
 - OS: Windows
 
-### [#3073](https://github.com/servo/webrender/pull/3073) texelFetch issue with nVidia
-- Description: texelFetch returning incorrect results in some cases (TODO: more info would be useful).
-- Workaround: Use texture() instead of texelFetch().
+### [#3073](https://github.com/servo/webrender/pull/3073) texelFetch in vertex shaders (nVidia)
+- Description: texelFetch returning incorrect results in some cases in vertex shaders (TODO: more info would be useful).
+- Workaround: Use texture() instead of texelFetch() in vertex shaders.
 - Vendor: nVidia
 - OS: Windows, Linux (Mac?)
