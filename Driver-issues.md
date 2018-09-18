@@ -141,3 +141,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Description: Because D3D11 and GLES3 don't use the same provoking vertex, ANGLE generates a geometry shader to paper over the difference. See https://chromium-review.googlesource.com/c/angle/angle/+/309155 and https://bugs.chromium.org/p/angleproject/issues/detail?id=754
 - Workaround: Don't use flat varyings the shaders.
 - OS: Windows
+
+### [#3073](https://github.com/servo/webrender/pull/3073) texelFetch issue with nVidia
+- Description: texelFetch returning incorrect results in some cases (TODO: more info would be useful).
+- Workaround: Use texture() instead of texelFetch().
+- Vendor: nVidia
+- OS: Windows, Linux (Mac?)
