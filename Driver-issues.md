@@ -141,3 +141,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Description: Because D3D11 and GLES3 don't use the same provoking vertex, ANGLE generates a geometry shader to paper over the difference. See https://chromium-review.googlesource.com/c/angle/angle/+/309155 and https://bugs.chromium.org/p/angleproject/issues/detail?id=754
 - Workaround: Don't use flat varyings the shaders.
 - OS: Windows
+
+### [Bug 1496168](https://bugzilla.mozilla.org/show_bug.cgi?id=1496168) ANGLE generates mipmaps in places where we don't want them
+ - Description: (TODO)
+ - Workaround: Using glTexStorage where available.
+ - OS: Windows
