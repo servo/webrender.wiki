@@ -115,18 +115,18 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Upstream fix: https://chromium-review.googlesource.com/c/angle/angle/+/949412
 
 
-### [#2530](https://github.com/servo/webrender/pull/2530) Division by zero on SandyBridge in the fragment shader
+### [#2530](https://github.com/servo/webrender/pull/2530) - Division by zero on SandyBridge in the fragment shader
 - Description: https://bugzilla.mozilla.org/show_bug.cgi?id=1441025. We were unpremultiplying by dividing by the alpha component, applying a filter and then repremultiplying. It seems like Sandybridge doesn't guarantee that (x/0.)*0. = 0. 
 - Workaround: Don't divide by zero
 - OS: Linux Mesa
 - Vendors: Intel
 - Versions: ?
 
-### [#2623](https://github.com/servo/webrender/pull/2623) Unused vertex attributes in SPIR-V
+### [#2623](https://github.com/servo/webrender/pull/2623) - Unused vertex attributes in SPIR-V
 - Description: unused vertex attributes are successfully compiled out by a driver's GLSL compiler. However, this is not the case for GLSL -> SPIRV shader pipelines we are going to use for supporting Vulkan, DX12, and Metal.
 - Workaround: make sure that no vertex attribute declarations present in the shader code by accident/laziness
 
-### [#2826](https://github.com/servo/webrender/pull/2826) Varying arrays
+### [#2826](https://github.com/servo/webrender/pull/2826) - Varying arrays
 - Description: using varying arrays or matrices works fine for `OpenGL`, `GLSL -> SPIRV -> Vulkan` and `DX12`. But causes an error for `Metal`: `"The vertex function output structure may not include a matrix or array."`
 - Workaround: Don't use matrix or array in vertex output structure.
  
@@ -137,12 +137,12 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Vendors:Intel
 - Driver versions: Intel Graphics 550, 6100
 
-### [#3004](https://github.com/servo/webrender/issues/3004) Slow flat varying implementation in ANGLE
+### [#3004](https://github.com/servo/webrender/issues/3004) - Slow flat varying implementation in ANGLE
 - Description: Because D3D11 and GLES3 don't use the same provoking vertex, ANGLE generates a geometry shader to paper over the difference. See https://chromium-review.googlesource.com/c/angle/angle/+/309155 and https://bugs.chromium.org/p/angleproject/issues/detail?id=754
 - Workaround: Don't use flat varyings the shaders.
 - OS: Windows
 
-### [Bug 1496168](https://bugzilla.mozilla.org/show_bug.cgi?id=1496168) ANGLE generates mipmaps in places where we don't want them
+### [Bug 1496168](https://bugzilla.mozilla.org/show_bug.cgi?id=1496168) - ANGLE generates mipmaps in places where we don't want them
  - Description: (TODO)
  - Workaround: Using glTexStorage where available.
  - OS: Windows
