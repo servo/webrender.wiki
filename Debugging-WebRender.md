@@ -64,7 +64,9 @@ Project page: https://github.com/apitrace/apitrace
 
 ## RenderDoc
 
-Works out of the box. Allows inspecting the graphics state and individual draw calls. Doesn't provide shader debugging or pixel history on OpenGL.
+Works out of the box (almost). Allows inspecting the graphics state and individual draw calls. Doesn't provide shader debugging or pixel history on OpenGL.
+
+On windows, start firefox with the `--wait-for-browser` command-line option. Otherwise the launcher process starts firefox and terminates right away which RenderDoc understands as the program terminating before anything interesting happened.
 
 Project: https://renderdoc.org/
 
