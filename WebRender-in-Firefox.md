@@ -1,4 +1,4 @@
-This page contains various useful tips for working on WebRender in Firefox. See also the [Quantum Render Wiki](https://wiki.mozilla.org/Platform/GFX/Quantum_Render)
+This page contains various useful tips for working on WebRender in Firefox. See also the [Quantum Render Wiki](https://wiki.mozilla.org/Platform/GFX/Quantum_Render).
 
 ## The process of updating WebRender
 
