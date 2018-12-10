@@ -1,4 +1,4 @@
-This page contains references to our Mozlando discussions, serving as a context for further discussions as well as establishing some of the decisions we made.
+This page contains references to our Mozlando discussions, serving as a context for further work as well as establishing some of the decisions we made.
 
 Agenda: https://public.etherpad-mozilla.org/p/mozlando-gfx-agenda
 
@@ -76,9 +76,7 @@ We revised the architectural decisions made earlier on how the clipping and scro
 
 @staktrace explained how async pan/zoom controller interacts with webrender, and how it does hit testing.
 
-## Gecko prior to WebRender logic
-
-## WebRender Roadmap
+## WebRender API Roadmap
 
 [[/images/mozlando/IMG_5189.JPG|api-roadmap]]
 
