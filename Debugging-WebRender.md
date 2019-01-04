@@ -41,6 +41,14 @@ For graphics debugging, the following options are useful:
   -`--no-batch` disables combining multiple items into instanced draw calls, which means every quad/item is drawn separately, and it's easier to see the side effects.
   - `--angle` on Windows enables Angle library, forcing D3D11 to be used for rendering. GPU tools work much better with D3D11, providing pixel history and shader debugging.
 
+## Wrench in headless mode with os-mesa
+
+wrench can be run using the `wrench/script/headless.py` to get a software GL-context which matches what runs in CI and has the advantage of being compatible with `rr`.
+
+The script uses an optimized build by default, but a debug build can be used instead by setting the `OPTIMIZED` environment variable to "false" or "0". headless.py also provides the option of running in a debugger by setting the `DEBUGGER` environment variable to "gdb", "cgdb", "rust-gdb", or "rr".
+
+For example: `OPTIMIZED=false DEBUGGER=rr ./script/headless.py rawtest`
+
 ## WebRender debug server
 
 When compiled with the "debugger" feature flag, WebRender starts up a debug server that can be accessed with a browser. The web interface allows toggling overlay debugging information and visualizing useful information such as the display list, and batches.
