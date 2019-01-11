@@ -1,6 +1,6 @@
 Publish both:
 
-- webrender_ai: https://crates.io/crates/webrender_api
+- webrender_api: https://crates.io/crates/webrender_api
 - webrender: https://crates.io/crates/webrender
 
 ## Pathfinder dependency
