@@ -98,6 +98,13 @@ See http://www.mesa3d.org/envvars.html for a comprehensive list.
 
 Helpful to track down power usage on Android: https://github.com/codeplaysoftware/LPGPU2-CodeXL
 
+## Event tracing for Windows (ETW)
+
+The builtin event tracing infrastructure records a lot of information that can be viewed with Windows Performance Analyzer. The UI is everything but user-friendly, however it can be useful to diagnose GPU performance issues related to synchronization primitives or resource contention which are often hard to diagnose with other tools.
+
+- https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/hh448229(v=win.10)
+- https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpa-step-by-step-guide
+
 ## Profiling with the Gecko profiler
 
 WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the profiler settings are:
