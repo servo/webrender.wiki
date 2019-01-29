@@ -142,7 +142,7 @@ If you have a WR capture saved in `wr-capture`, and you know the local rectangle
     ),
 ```
 
-Then you'd need to load the capture as usual: `cargo run -- load ~/wr-capture`. No changes are observed at this stage, because nothing is processed: the built frame is simply displayed. In order to re-build the frame from a scene you can hit a button (say, left/right). You'd see the following output on the console:
+Then you'd need to load the capture: `cargo run -- --chase "2,-261,217,309" load ~/wr-capture`. No changes are observed at this stage, because nothing is processed: the built frame is simply displayed. In order to re-build the frame from a scene you can hit a button (say, left/right). You'd see the following output on the console:
 ```
 loaded [DocumentId(IdNamespace(5), 0)]
 Chasing PrimitiveIndex(16)
