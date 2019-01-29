@@ -78,6 +78,12 @@ On windows, start firefox with the `--wait-for-browser` command-line option. Oth
 
 Project: https://renderdoc.org/
 
+## Shader debugging with Renderdoc
+
+Renderdoc supports debugging shaders with D3D on Windows.
+
+Running a **debug build** of wrench **with the `--angle` option** makes it possible to use Renderdoc's pixel history feature and step into the HLSL version of the shaders which, while not being the original GLSL source, is a lot easier to step through than the shader assembly available in release builds.
+
 ## Nvidia linux debugger
 
 Project page: https://developer.nvidia.com/linux-graphics-debugger
