@@ -76,6 +76,8 @@ Works out of the box (almost). Allows inspecting the graphics state and individu
 
 On windows, start firefox with the `--wait-for-browser` command-line option. Otherwise the launcher process starts firefox and terminates right away which RenderDoc understands as the program terminating before anything interesting happened.
 
+Sometimes Firefox is successfully launched from renderdoc but the connection closes (timeout) before you get a chance to capture a frame in renderdoc. If this happens, it is still possible to re-attach to the Firefox process by selecting `File > Attach to running instance` in renderdoc.
+
 Project: https://renderdoc.org/
 
 ## Shader debugging with Renderdoc
@@ -83,10 +85,6 @@ Project: https://renderdoc.org/
 Renderdoc supports debugging shaders with D3D on Windows.
 
 Running a **debug build** of wrench **with the `--angle` option** makes it possible to use Renderdoc's pixel history feature and step into the HLSL version of the shaders which, while not being the original GLSL source, is a lot easier to step through than the shader assembly available in release builds.
-
-## Nvidia linux debugger
-
-Project page: https://developer.nvidia.com/linux-graphics-debugger
 
 ## Mesa environment variables (Linux) 
 
