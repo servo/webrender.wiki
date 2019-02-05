@@ -59,7 +59,7 @@ example:
 # go to wrench's directory
 cd wrench
 # show one of the test files with the debug server enabled
-cargo run -- show reftests/image/tile-size.yaml --features 'webrender/debugger'
+cargo run -- show reftests/image/tile-size.yaml
 # show the web interface
 firefox ../debugger/index.html
 ```
