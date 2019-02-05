@@ -137,6 +137,12 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - Vendors:Intel
 - Driver versions: Intel Graphics 550, 6100
 
+### [#3540](https://github.com/servo/webrender/pull/3540) - Mac glsl compiler bug with integer comparison (take two).
+- Description: Might be the same as the previous item. The GLSL compiler produces undefined results when comparing for equality with a constant (not necessarily large).
+- Workaround: Replaced the `if` branch with a `switch` statement.
+- OS: Mac (Mojave)
+- Hardware: Intel HD Graphics 515 (not reproduced on  Intel Iris Pro 1536 MB, Mac High Sierra)
+
 ### [#3004](https://github.com/servo/webrender/issues/3004) - Slow flat varying implementation in ANGLE
 - Description: Because D3D11 and GLES3 don't use the same provoking vertex, ANGLE generates a geometry shader to paper over the difference. See https://chromium-review.googlesource.com/c/angle/angle/+/309155 and https://bugs.chromium.org/p/angleproject/issues/detail?id=754
 - Workaround: Don't use flat varyings the shaders.
