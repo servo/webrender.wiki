@@ -13,6 +13,7 @@ On this page, we are going to collect different numbers reported by the tool:
 | Linux/GLX   | Mesa 17.0.7 | Intel(R) Ivybridge Mobile | 1920x1080 | 1 | 1.60 ms | 772 mcs | 51 mcs |
 | Linux/GLX   | Mesa 17.2.6 | Intel(R) Haswell Mobile | 1366x768 | 1 | 0.54 ms | 512 mcs | 36 mcs |
 | Linux/GLX   | Mesa 17.2.4 | Intel(R) HD Graphics 520 | 2560x1440 | 1 | 0.83 ms | 225 mcs | 16 mcs |
+| linux | 4.5 (Core Profile) Mesa 18.3.3 | Mesa DRI Intel(R) Haswell Mobile | 3200x1800 | 1.6666666 | 1.96 ms | 339 mcs | 25 mcs |
 | Linux       | 4.12.0-1-amd-staging | AMD VEGA10 | 1920x1080 | 1 | 0.21 ms | 100 mcs | 19 mcs |
 | Linux       | Mesa 17.2.6 | AMD Radeon (TM) RX 480 Graphics | 1920x1080 | 1 | 0.25 ms | 119 mcs | 26 mcs |
 | Linux       | 384.90 | GeForce GTX 860M/PCIe/SSE2 | 1920x1080 | 1 | 0.17 ms | 84 mcs | 14 mcs |
