@@ -157,3 +157,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: On Adreno GPUs glBlitFramebuffer always writes to the 0th layer of a texture array, regardless of which layer is actually bound to the draw framebuffer. Similarily, glCopyTex(Sub)Image* always reads from the 0th layer. This means we cannot copy texture data directly from one texture array to another using these methods.
  - Workaround: glBlitFramebuffer from src layer in to a renderbuffer, then glCopyTexSubImage3D from renderbuffer to dst layer. This is an extra copy but will work everywhere. glCopyImageSubData would be the optimal workaround, but is not always available.
  - OS: Android
+
+### [Bug 1505871](https://bugzilla.mozilla.org/show_bug.cgi?id=1505871) - assignment to varying flat arrays inside switch statement of vertex shader suspected miscompile on Windows
+ - Description: On Windows there seems to be a miscompilation when assigning to a varying flat array inside a switch statement in a vertex shader. The assignments don't happen unless you do them outside the switch statement. See comment 34 of the bug for more details. 
+ - Workaround: Move the assignment out of the switch statement.
+ - OS: Windows
