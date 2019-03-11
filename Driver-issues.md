@@ -162,3 +162,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: On Windows there seems to be a miscompilation when assigning to a varying flat array inside a switch statement in a vertex shader. The assignments don't happen unless you do them outside the switch statement. See comment 34 of the bug for more details. 
  - Workaround: Move the assignment out of the switch statement.
  - OS: Windows
+
+### [Bug 1532245](https://bugzilla.mozilla.org/show_bug.cgi?id=1532245) - switch statement inside control flow inside switch statement fails to compile on some Android phones
+ - Description: On some Android phones you get a shader compile error if you have a switch statement inside some other control flow inside a switch statement: "ERROR: 0:1448: '' : No default label can be nested inside other control flow nested within their corresponding switch"
+ - Workaround: refactor the nested switch statement and/or control flow to a function
+ - OS: Android
