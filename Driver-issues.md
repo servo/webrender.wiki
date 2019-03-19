@@ -153,6 +153,13 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: Using glTexStorage where available.
  - OS: Windows
 
+### [Bug 1505664](https://bugzilla.mozilla.org/show_bug.cgi?id=1505664) - 
+Increasing shared texture cache to 64 layers breaks rendering on mac intel OpenGL driver
+ - Description: https://searchfox.org/mozilla-central/rev/358f816f63da072145c593e9e2ac36b7250ecd25/gfx/wr/webrender/src/texture_cache.rs#526
+ - Workaround: Limit the shared texture cache to 32 layers on mac.
+ - OS: Mac (MBP, integrated Intel graphics (discrete Radeon GPU does not have this problem).
+
+
 ### [Bug 1505508](https://bugzilla.mozilla.org/show_bug.cgi?id=1505508) - glBlitFramebuffer and glCopyTex(Sub)Image* don't work correctly with texture arrays on Adreno
  - Description: On Adreno GPUs glBlitFramebuffer always writes to the 0th layer of a texture array, regardless of which layer is actually bound to the draw framebuffer. Similarily, glCopyTex(Sub)Image* always reads from the 0th layer. This means we cannot copy texture data directly from one texture array to another using these methods.
  - Workaround: glBlitFramebuffer from src layer in to a renderbuffer, then glCopyTexSubImage3D from renderbuffer to dst layer. This is an extra copy but will work everywhere. glCopyImageSubData would be the optimal workaround, but is not always available.
