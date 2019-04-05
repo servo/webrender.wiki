@@ -218,7 +218,7 @@ Mali GPU debugger:
 - shows render passes, but no tile invalidation info
 - shows shader costs for cycles, ALU, loads/stores, TU instructions, and register occupation
 
-We spend ~200us CPU time per draw call!
+We spend 200us CPU time per draw call!
 
 Things to keep in mind for Android:
   1. minimize framebuffer switches (causing resolves): bind, clear, draw, done
@@ -276,4 +276,3 @@ Figured out the following solutions:
       - depends on general picture caching work (ability to intern dependencies of all the pictures and find out which need to be cached)
       - blocked by the flattening rewrite...
   5. draw some of the plane split output as opaque
-
