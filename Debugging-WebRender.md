@@ -121,7 +121,7 @@ WebRender allows dumping all incoming display lists in a binary file that can be
 ## Capture infrastructure
 
 WebRender has a debugging feature that serializes most of the internal state in a way that can be replayed in wrench (and inspected manually by looking at the generated text files in [RON](https://github.com/ron-rs/ron) format).
-This is integrated in Firefox Nightly and can be used by pressing `Ctrl + SHift + 3`. Upon hitting these keys a folder `wr-capture` will be created in the local directory:
+This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the local directory:
   - on Linux, this is typically your home folder (`~/wr-capture`)
   - on MacOS, TODO
   - on Windows, this would be the program files folder in which Nightly is installed. Typically it requires elevated privileges, so you'd need to run it as Administrator for the capture to appear.
