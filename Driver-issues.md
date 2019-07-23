@@ -1,5 +1,7 @@
 ## Driver bugs
 
+See also the [bugzilla meta-bug for driver issues in Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1568147).
+
 ### [#1157](https://github.com/servo/webrender/issues/1157) - Varying structs
 - Description: Using varying structs can cause shader errors.
 - Workaround: Not use structs for varyings.
