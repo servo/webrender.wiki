@@ -1,7 +1,7 @@
 llvmpipe vs swiftshader
 [current performance investigation](https://groups.google.com/d/msg/swiftshader/QKcxP0e-PTA/5mGeI7oJDAAJ)
 
-### Possible Next steps
+### Possible next steps
 - Try to figure out the per pixel shading times to compare between llvmpipe and swiftshader
 - Fix correctness bugs in swiftshader
 
