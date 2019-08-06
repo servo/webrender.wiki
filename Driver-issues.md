@@ -175,3 +175,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: On some Android phones you get a shader compile error if you have a switch statement inside some other control flow inside a switch statement: "ERROR: 0:1448: '' : No default label can be nested inside other control flow nested within their corresponding switch"
  - Workaround: refactor the nested switch statement and/or control flow to a function
  - OS: Android
+
+### [Bug 1570736](https://bugzilla.mozilla.org/show_bug.cgi?id=1570736) - texture swizzling affects wrap modes on some Intel GPUs
+  - Description: On some Mac+Intel configurations, configuring the texture unit's `GL_TEXTURE_SWIZZLE_?` parameters changes the wrap modes, breaking any sampling from the texture. The platform affected reports `GL_ARB_texture_swizzle` to be supported.
+  - Workaround: don't use swizzling - set `RendererOptions::allow_texture_swizzling = false`
