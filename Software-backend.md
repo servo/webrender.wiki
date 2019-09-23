@@ -26,3 +26,4 @@ One challenge with this approach is that we'd want to know the sampler state at 
 
 ## See also
 https://github.com/kazan-3d/kazan
+https://github.com/emilk/imgui_software_renderer
