@@ -179,3 +179,11 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1570736](https://bugzilla.mozilla.org/show_bug.cgi?id=1570736) - texture swizzling affects wrap modes on some Intel GPUs
   - Description: On some Mac+Intel configurations, configuring the texture unit's `GL_TEXTURE_SWIZZLE_?` parameters changes the wrap modes, breaking any sampling from the texture. The platform affected reports `GL_ARB_texture_swizzle` to be supported.
   - Workaround: don't use swizzling - set `RendererOptions::allow_texture_swizzling = false`
+
+### [Bug 1555056](https://bugzilla.mozilla.org/show_bug.cgi?id=1555056) - Android emulator version 29 claims to support BGRA textures but errors for 3d textures
+  - Description: Previous versions of the android emulator did not claim to support GL_EXT_texture_format_BGRA8888, but version 29+ does. However, glTexImage3D always fails with a GL_INVALID_ENUM error. This has been reported upstream [here](https://issuetracker.google.com/issues/133730690). It has been fixed for the GPU backend, but not for the swiftshader backend yet.
+  - Workaround: Use swizzling (or use the GPU backend, or one day we might use only 2d textures)
+
+### [Bug 1555002](https://bugzilla.mozilla.org/show_bug.cgi?id=1555002) - glBlitFramebuffer fails on the Android emulator when blitting to or from a 3D texture
+  - Description: glBlitFramebuffer fails and results in a GL_INVALID_OPERATION error when blitting to or from a framebuffer attached to a 3D texture layer. This only affects the swiftshader backend. It has been reported upstream [here](https://issuetracker.google.com/issues/135141616). It has been fixed in swiftshader, but the version of swiftshader used by the emulator has not yet been updated.
+  - Workaround: Use the emulator's GPU backend
