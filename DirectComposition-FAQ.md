@@ -4,7 +4,7 @@ The guiding question is: What's the most efficient way to get pixels on the scre
 
 ## What are the different ways to get pixels on the screen with DirectComposition?
 
-You create a visual, and then you call SetContent to say what the visual renders. You have three choices for your contents: A swap chain, or a composition surface, or a window handle.
+You create a visual, and then you call [SetContent](https://docs.microsoft.com/en-us/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setcontent) to say what the visual renders. You have three choices for your contents: A swap chain, or a composition surface, or a window handle.
 The window handle probably isn't useful to us. So it comes down to swap chain vs composition surface.
 
 ## How do you put pixels on the screen with a swap chain?
