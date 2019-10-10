@@ -1,5 +1,5 @@
 llvmpipe vs swiftshader
-[current performance investigation](https://groups.google.com/d/msg/swiftshader/QKcxP0e-PTA/5mGeI7oJDAAJ)
+[current performance investigation](https://groups.google.com/d/msg/swiftshader/QKcxP0e-PTA/5mGeI7oJDAAJ).
 SwiftShader runs one vertex at a time when if the vertex shader has [texture loads](https://github.com/google/swiftshader/blob/ae022faf53b9f648324874063d7147ba7b555417/src/Shader/VertexRoutine.cpp#L58).
 
 ### Possible next steps
