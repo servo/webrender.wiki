@@ -2,11 +2,10 @@ llvmpipe vs swiftshader
 [current performance investigation](https://groups.google.com/d/msg/swiftshader/QKcxP0e-PTA/5mGeI7oJDAAJ).
 SwiftShader runs one vertex at a time when if the vertex shader has [texture loads](https://github.com/google/swiftshader/blob/ae022faf53b9f648324874063d7147ba7b555417/src/Shader/VertexRoutine.cpp#L58).
 
-### Possible next steps
-- Try to figure out the per pixel shading times to compare between llvmpipe and swiftshader
-- Fix correctness bugs in swiftshader
-- Determine the performance difference between llvmpipe and basic
-- Fix low hanging performance fruit when running on llvmpipe. i.e. I believe picture caching is still blitting tiles using draws and shaders instead of just using blits.
+### Current plan
+- Try to get WebRender running on llvmpipe as well as possible to get a feel for how well software can work.
+- Figure out bottlenecks when running on llvmpipe.
+- Investigate a custom rasterizer.
 
 ## Architecture
 ### Rasterization
