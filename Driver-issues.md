@@ -188,8 +188,14 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
   - Description: glBlitFramebuffer fails and results in a GL_INVALID_OPERATION error when blitting to or from a framebuffer attached to a 3D texture layer. This only affects the swiftshader backend. It has been reported upstream [here](https://issuetracker.google.com/issues/135141616). It has been fixed in swiftshader, but the version of swiftshader used by the emulator has not yet been updated.
   - Workaround: Use the emulator's GPU backend
 
-### [Bug 1558167](https://bugzilla.mozilla.org/show_bug.cgi?id=1558167) - texture uploads require the byte stride of 256 on AMD GPUs with macOS 10.15
+### [Bug 1558167](https://bugzilla.mozilla.org/show_bug.cgi?id=1558167) - Texture uploads require the byte stride of 256 on AMD GPUs with macOS 10.15
   - Description: We upload data to textures using PBOs. OpenGL allows any stride between lines, but in this case we see the data corruption if the stride is not aligned to 256 bytes.
   - Workaround: Forcefully align the stride before uploading.
   - OS: macOS 10.15
   - Hardware: AMD
+
+### [Bug 1570736](https://bugzilla.mozilla.org/show_bug.cgi?id=1570736) - Corrupted texture units on Mac.
+ - Description: The texture unit state becomes corrupted whenever we set a non-identity swizzling mode (getting garbage from textureSize() in the shader).
+ - OS: Mac
+ - Hardware: Intel HD4000 and HD3000.
+ - Workaround: Blocklist.
