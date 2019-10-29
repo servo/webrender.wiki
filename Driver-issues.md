@@ -198,4 +198,4 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: The texture unit state becomes corrupted whenever we set a non-identity swizzling mode (getting garbage from textureSize() in the shader).
  - OS: Mac
  - Hardware: Intel HD4000 and HD3000.
- - Workaround: Blocklist.
+ - Workaround: Blocklist texture swizzling with HD4000/HD3000 on Mac.
