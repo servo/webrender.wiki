@@ -78,6 +78,8 @@ On windows, start firefox with the `--wait-for-browser` command-line option. Oth
 
 Sometimes Firefox is successfully launched from renderdoc but the connection closes (timeout) before you get a chance to capture a frame in renderdoc. If this happens, it is still possible to re-attach to the Firefox process by selecting `File > Attach to running instance` in renderdoc.
 
+Firefox's sandboxing can cause content processes to crash when Renderdoc tries to attach to them. If this happens, set the `MOZ_DISABLE_CONTENT_SANDBOX` envorinment variable to `1` via Renderdoc's application launch configuration.
+
 Project: https://renderdoc.org/
 
 ## Shader debugging with Renderdoc
