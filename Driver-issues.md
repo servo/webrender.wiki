@@ -199,3 +199,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1591945](https://bugzilla.mozilla.org/show_bug.cgi?id=1591945) - Android emulator crash reading non-null-terminated shader sources with length argument.
  - Description: When the length argument in glShaderSource is not zero, the shader compiler should read up to the specified length instead of looking for `\0`. On the Android emulator this causes a crash. 
  - Platform: Android emulator.
+
+### [Bug 1598440](https://bugzilla.mozilla.org/show_bug.cgi?id=1598440) - Webrender on android emulator fails to initialize
+ - Description: On certain platforms (Linux with AMD for example), Webrender does not initialize on the android emulator even after forcing it as it requires OpenGL ES 3.0.
+ - Workaround: To force enable the emulator to allow OpenGL ES 3, you can run this on host:
+```echo "GLESDynamicVersion = on" >> ~/.android/advancedFeatures.ini```
+ - Platform: Android emulator
