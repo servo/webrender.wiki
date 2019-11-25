@@ -207,3 +207,8 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: To force enable the emulator to allow OpenGL ES 3, you can run this on host:
 ```echo "GLESDynamicVersion = on" >> ~/.android/advancedFeatures.ini```
  - Platform: Android emulator
+
+### [Bug 1594128](https://bugzilla.mozilla.org/show_bug.cgi?id=1594128) - GLSL on macOS is confused by a function that just returns a constant.
+ - Description: using an empty function like `int vecs_per_brush() { return VECS_PER_SPECIFIC_BRUSH; }` doesn't produce the expected result
+ - Workaround: use a define instead of a function
+ - Platform: macOS
