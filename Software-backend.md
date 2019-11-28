@@ -27,6 +27,9 @@ I'm experimenting with compiling the WebRender shaders to C++. We could potentia
 
 One challenge with this approach is that we'd want to know the sampler state at compile time.
 
+## Profling
+Try out https://github.com/plasma-umass/coz
+
 ## See also
 - https://github.com/kazan-3d/kazan
 - https://github.com/emilk/imgui_software_renderer
