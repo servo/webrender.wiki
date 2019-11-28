@@ -20,7 +20,7 @@ The vertex shader is similarly run on 4 vertices at a time.
 Both llvmpipe and swiftshader seem to use a linear z buffer. i.e. no hierarchical-Z. This probably isn't so bad for llvmpipe because it does pixel shading a tile at a time and so we're more likely to hit the cache for subsequent draws. It does seem like it would be more of a problem for SwiftShader.
 
 ## LLVMpipe performance
-llvmpipe can dump its shaders as well as note them for profiling with perf.
+llvmpipe can dump its shaders (build mesa with `--buildtype=debug` and then set GALLIVM_DEBUG=dumpbc) as well as note them for profiling with perf.
 
 ## Custom
 I'm experimenting with compiling the WebRender shaders to C++. We could potentially do this at build time which would avoid the need to ship a jit which is good for code size and security. (We can opt out of being able to make pages executable in the gpu process)
