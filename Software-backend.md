@@ -21,10 +21,10 @@ Both llvmpipe and swiftshader seem to use a linear z buffer. i.e. no hierarchica
 
 ## LLVMpipe performance
 llvmpipe can dump its shaders (build mesa with `--buildtype=debug` and then set GALLIVM_DEBUG=dumpbc) as well as note them for profiling with perf.
-```LP_NATIVE_VECTOR_WIDTH=128``` forces AVX off
-```GALLIUM_DUMP_CPU=1``` lets you see the detected cpu
-```LP_NUM_THREADS=1``` forces to a single thread
-```MESA_GLSL=dump``` will the glsl-ir of the shaders
+- ```LP_NATIVE_VECTOR_WIDTH=128``` forces AVX off
+- ```GALLIUM_DUMP_CPU=1``` lets you see the detected cpu
+- ```LP_NUM_THREADS=1``` forces to a single thread
+- ```MESA_GLSL=dump``` will the glsl-ir of the shaders
 
 ## Custom
 I'm experimenting with compiling the WebRender shaders to C++. We could potentially do this at build time which would avoid the need to ship a jit which is good for code size and security. (We can opt out of being able to make pages executable in the gpu process)
