@@ -4,7 +4,7 @@ SwiftShader runs one vertex at a time when if the vertex shader has [texture loa
 
 ### Current plan
 - Try to get WebRender running on llvmpipe as well as possible to get a feel for how well software can work.
-- Figure out bottlenecks when running on llvmpipe.
+- Figure out bottlenecks when running on llvmpipe. ([text-benchmark.yaml profile](https://perfht.ml/2YajINp))
 - Investigate a custom rasterizer.
 
 ## Architecture
