@@ -116,6 +116,8 @@ WebRender in Gecko is compatible with the built-in profiling infrastructure, how
 
 You can copy and paste the following: `GeckoMain,Compositor,WRRenderBackend,WRSceneBuilder,WRWorker,Renderer`
 
+To profile WebRender's startup, set the environment variables `MOZ_PROFILER_STARTUP=1` and `MOZ_PROFILER_STARTUP_FILTERS=Renderer,RenderBackend` (Add any other thread name you need to profile during startup)
+
 ## Binary recording
 
 WebRender allows dumping all incoming display lists in a binary file that can be re-played later, and individual frames can even be converted to YAML reftests. In order to use it from Gecko, it needs to be run with `ENABLE_WR_RECORDING=1` environment variable.
