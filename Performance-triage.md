@@ -95,6 +95,7 @@ Action items:
  - bug 1562433: After scene building we re-do a lot of work.
  - bug 1596046: Too many vector allocations/reallocations during frame building.
  - bug 1596054: picture::TileNode::update_dirty_rects can take 10% of frame build times
+ - bug 1602458: Lot of hashmap allocation in TileCacheInstance::pre_update/post_update.
 
 Action items:
  - Profile and fix some of the thousand cuts.
