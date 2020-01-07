@@ -15,6 +15,7 @@ How does GPU workload interact with CPU performance?
 Rust
 ----
 - Build times
+  - Serialization procedural macros are a problem
 - Code bloat
 - Code performance
 - sccache performance
