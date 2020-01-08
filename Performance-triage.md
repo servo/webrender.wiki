@@ -5,7 +5,7 @@
 - [wr-frame-building](https://bugzilla.mozilla.org/show_bug.cgi?id=wr-frame-building) - Frame building performance.
 - [wr-perf-tools](https://bugzilla.mozilla.org/show_bug.cgi?id=wr-perf-tools) - Tools to investigate WebRender performance.
 - [qr-talos-perf](https://bugzilla.mozilla.org/show_bug.cgi?id=qr-talos-perf) - Talos performance regressions.
-
+- [wr-perf-p1](https://bugzilla.mozilla.org/show_bug.cgi?id=1607452) - High priority items.
 # GPU/Renderer time
 
 A mix of different types of issues that lead to slow GPU times or command submission (renderer).
