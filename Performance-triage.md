@@ -131,6 +131,9 @@ These bugs mostly affect SVG rendering.
 Action items:
  - Fix the invalidation from container bounds changes, no clear plan.
 
+## Blob tiling issues
+ - Bug 1599214 - Large SVG pattern allocated/rendered for each tile.
+
 ## Slow blob recording
  - bug 1450402: Cache paths? No evidence we need it.
  - bug 1447839: we build both the skia path and the recorded path.
