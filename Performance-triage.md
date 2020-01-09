@@ -72,6 +72,10 @@ Action items:
  - bug 1521265
  - bug 1558677
  - bug 1567511: noisy gpu times because of uploads.
+ - bug 1598789 - long lines of text in taskcluster log, slow uploads
+ - bug 1599558 - pixel format conversion on upload (video)
+ - bug 1599502 - slow instance data upload
+
     
 ## Render target allocation
  - bug 1561145: Bad jank while scrolling, I suspect caused by texture reallocation.
@@ -81,6 +85,8 @@ Action items:
  - bug 1558133: Potential optimization for large semi-transparent images.
  - bug 1485534: We lose some opacity info along the way and miss opaque pass optimization.
  - bug 1457683: (Moire demo).
+ - bug 1596634: bad GPU times with large blurred video.
+ - bug 1598972: opque gradients in alpha pass
 
 
 
@@ -104,6 +110,7 @@ Action items:
  - bug 1501545: (lots of items)
  - bug 1533135:
  - bug 1416082: nsIFrame::IsThemed is expensive to build
+ - bug 1605155: picture-in-pitcure over-invalidation
 
 Action items:
  - bug 1558926 - Display list interning.
@@ -132,7 +139,7 @@ Action items:
  - Fix the invalidation from container bounds changes, no clear plan.
 
 ## Blob tiling issues
- - Bug 1599214 - Large SVG pattern allocated/rendered for each tile.
+ - Bug 1599214: Large SVG pattern allocated/rendered for each tile.
 
 ## Slow blob recording
  - bug 1450402: Cache paths? No evidence we need it.
@@ -154,6 +161,7 @@ Action items:
  - bug 1578964: Expensive blur SVG filter.
  - bug 1415001: Native widget fallback (mac).
  - bug 1493466: Large expending circle.
+ - bug 1606771: lots of slow blob fallback from "border-image-repeat: round"
 
 Action items:
  - bug 1595799: Use regular display items when possible to render SVG elements.
@@ -202,5 +210,8 @@ Action items:
  - bug 1582896: use angle extension to avoid blits in some cases.
  - bug 1581571: rendering caused by background setTimeout?
  - BUG 1525420: css fps demo. preserve-3d planes not cached, blending.
+ - bug 1600971 - WebGL + WebRender = slow
+ - bug 1562370 - vector image and preserve-3d
+ - bug 1603637 - glyphs re-reasterized every frame during pinch-zoom
 
 
