@@ -24,7 +24,7 @@ Both llvmpipe and swiftshader seem to use a linear z buffer. i.e. no hierarchica
 llvmpipe can dump its shaders (build mesa with `--buildtype=debug` and then set GALLIVM_DEBUG=dumpbc) as well as note them for profiling with perf.
 - ```LP_NATIVE_VECTOR_WIDTH=128``` forces AVX off
 - ```GALLIUM_DUMP_CPU=1``` lets you see the detected cpu
-- ```LP_NUM_THREADS=1``` forces to a single thread
+- ```LP_NUM_THREADS=0``` forces to a single thread
 - ```MESA_GLSL=dump``` will the glsl-ir of the shaders
 
 ## Custom
