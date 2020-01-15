@@ -45,6 +45,9 @@ Action items:
  - bug 1580264: 12 color targets
  - bug 1520217: google maps, 20 color targets
  - bug 1451112: 30 color targets
+ - bug 1597326: Only allocated dedicated surfaces for children of a preserve-3d context if they intersect
+
+
 Note: Some of these could be seen as caching issues since we don't always have a choice but to use a lot of intermediate surfaces to render certain things, and we don't necessarily cache them today.
 
 Action items:
@@ -101,6 +104,7 @@ Action items:
  - bug 1562433: After scene building we re-do a lot of work.
  - bug 1596046: Too many vector allocations/reallocations during frame building.
  - bug 1596054: picture::TileNode::update_dirty_rects can take 10% of frame build times
+ - bug 1604670: use SIMD.
 
 Action items:
  - Profile and fix some of the thousand cuts.
@@ -181,6 +185,7 @@ These bugs tend to only be problems when "something is slower than it should be"
  - bug 1494163: glyph rasterization blocks if rayon workers are busy.
  - bug 1595767: Don't use rayon to rasterize a small number of glyphs.
  - bug 1560579: Replace rayon.
+ - bug 1600219: investigate not blocking on GPU work (or less).
 
 Action items:
  - bug 1487864 - Figure out a better frame throttling/scheduling scheme.
