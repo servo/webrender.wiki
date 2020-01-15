@@ -208,6 +208,7 @@ Action items:
  - bug 1583841: Smart profiler
  - bug 1583884: Show the number of tiles in the profiler HUD.
  - bug 1594492: Show color passes instead of targets.
+ - bug 1605283: Improve invalid region debugging/testing.
 
 ## TODO (untriaged)
  - bug 1543478
