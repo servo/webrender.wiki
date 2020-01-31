@@ -180,6 +180,10 @@ Here you can get a lot of valuable info to use in conjunction with regular debug
   - resulting local/screen rectangles
   - primitive header passed to GPU
 
+## GPU vendor tools
+
+GPU vendor tools such as nvidia nsight appear to fail to work with Firefox's multi-process structutre. A work-around is to capture a frame (WebRender's built-in capture) and attach the GPU tool to wrench replaying that capture.
+
 ## "Show Overdraw" mode
 
 In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:config` is not particularly user friendly when you can't see the text. To add a keyboard shortcut for it, open `about:config`, open the Web Console to get chrome privileged JavaScript, then paste the following:
@@ -187,3 +191,7 @@ In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:confi
     !function(){const e="gfx.webrender.debug.show-overdraw",r=Cc["@mozilla.org/preferences-service;1"].getService(Ci.nsIPrefService);window.QueryInterface(Ci.nsIInterfaceRequestor).getInterface(Ci.nsIWebNavigation).QueryInterface(Ci.nsIDocShellTreeItem).rootTreeItem.QueryInterface(Ci.nsIInterfaceRequestor).getInterface(Ci.nsIDOMWindow).addEventListener("keypress",function(n){n.shiftKey&&n.ctrlKey&&"%"===n.key&&r.setBoolPref(e,!r.getBoolPref(e))},!0)}();
 
 This makes Ctrl+Shift+5 toggle "Show Overdraw" mode. Note that you will usually need to have chrome have the focus (for example, by clicking in the URL bar) for this to work.
+
+## DirectComposition
+
+Some tools fail to work when DirectComposition is enabled on Windows. Disable it in about config if running into issues (pref gfx.webrender.compositor).
