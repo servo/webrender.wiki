@@ -218,3 +218,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: If the bit mask is a literal that can't be represented as a signed integer, some shader compilers detect it and throw an error about the overflow.
  - Workarounds: avoid masks that involve the sign bit or make sure the involved integers are unsigned.
  - Platform: Z3C running LineageOS 16 (Android 9) Adreno 330
+
+### [Bug 1613595](https://bugzilla.mozilla.org/show_bug.cgi?id=1613595) - Incorrect gradient rendering on Adreno 510.
+ - Description: Gradient render incorrectly. Changes to the shader code's structure lead to changes in the glitch.
+ - Platform: Adreno 510 (Xiaomi Redmi Note 3)
