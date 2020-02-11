@@ -198,4 +198,4 @@ Some tools fail to work when DirectComposition is enabled on Windows. Disable it
 
 ## GPA
 
-GPA system analyzer seems to work well. GTI Throughput numbers may have weird units.
+GPA system analyzer seems to work well. GTI Throughput numbers may have weird units (https://software.intel.com/en-us/forums/graphics-profiling-debugging-and-analysis/topic/848726).
