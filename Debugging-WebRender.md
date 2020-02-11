@@ -195,3 +195,7 @@ This makes Ctrl+Shift+5 toggle "Show Overdraw" mode. Note that you will usually 
 ## DirectComposition
 
 Some tools fail to work when DirectComposition is enabled on Windows. Disable it in about config if running into issues (pref gfx.webrender.compositor).
+
+## GPA
+
+GPA system analyzer seems to work well. GTI Throughput numbers may have weird units.
