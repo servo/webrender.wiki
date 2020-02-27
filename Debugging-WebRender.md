@@ -205,3 +205,5 @@ GPA system analyzer seems to work well. GTI Throughput numbers may have weird un
 It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless.
 
 Parallels also supports translating D3D11 to Metal so could conceivably be used in a similar fashion.
+
+Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Video adapter". You can't add this adapter in the GUI anymore but can with `Add-VMRemoteFx3dVideoAdapter -VMName [vm_name]`. According to gpuview, the rdvgm.exe program ends up receiving these commands and running them. The performance of Hyper-V seems a lot worse than ThinCast and it's not clear how to trace rdvgm.exe
