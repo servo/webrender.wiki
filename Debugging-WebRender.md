@@ -203,3 +203,5 @@ GPA system analyzer seems to work well. GTI Throughput numbers may have weird un
 ## ThinCast
 
 It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless.
+
+Parallels also supports translating D3D11 to Metal so could conceivably be used in a similar fashion.
