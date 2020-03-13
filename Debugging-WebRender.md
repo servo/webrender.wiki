@@ -136,6 +136,18 @@ Note: there isn't currently a way to convert WR captures into YAML testcases.
 
 @kvark wrote some more info about the tool on [their blog](https://kvark.github.io/webrender/debug/ron/2018/01/23/wr-capture-infra.html).
 
+## Tile view
+
+The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.
+
+After doing a frame capture (with picture caching enabled):
+
+```
+cd tileview
+cargo run --release -- /foo/bar/wr-capture/tilecache /tmp/tilecache
+firefox /tmp/tilecache/index.html
+```
+
 ## Chasing infrastructure
 
 While capturing allows you to see a slice of the whole state at a particular point in the pipeline, more often than not we are only interested in a single item. There is logic in place to "chase" the processing of an individual primitive.
