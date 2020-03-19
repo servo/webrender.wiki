@@ -92,18 +92,6 @@ Action items:
 
 
 
-# Frame/event scheduling
-
-These bugs tend to only be problems when "something is slower than it should be" and have a tendency to have a multiplying effect on small issues. For example slow blob rasterization is kind of bad, and when it accidentally delays glyph rasterization and blocks frame building it becomes bad ten-fold.
-
- - bug 1487864: Frame scheduling (alias frame-scheduling)
- - bug 1497090: Sync hit testing blocks the main thread.
- - bug 1587713: Ensure blobs don't block hit testing by being rasterized on the backend thread.
- - bug 1494163: glyph rasterization blocks if rayon workers are busy.
- - bug 1595767: Don't use rayon to rasterize a small number of glyphs.
- - bug 1560579: Replace rayon.
- - bug 1600219: investigate not blocking on GPU work (or less).
-
 Action items:
  - bug 1487864 - Figure out a better frame throttling/scheduling scheme.
  - Make hit testing more asynchronous.
