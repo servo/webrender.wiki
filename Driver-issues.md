@@ -222,3 +222,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1613595](https://bugzilla.mozilla.org/show_bug.cgi?id=1613595) - Incorrect gradient rendering on Adreno 510.
  - Description: Gradient render incorrectly. Changes to the shader code's structure lead to changes in the glitch.
  - Platform: Adreno 510 (Xiaomi Redmi Note 3)
+
+### The number of layers in a texture array affects rendering ([bug 1616901](https://bugzilla.mozilla.org/show_bug.cgi?id=1616901))
+ - Description: Changing the number of allocated layers in the texture cache's texture array caused a lot of fuzzy differences in reftests on Android and Mac. We suspect that it affects some arithmetic behind texture coordinates and sampling.
+ - Platforms: Android, Mac
