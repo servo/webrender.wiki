@@ -128,7 +128,7 @@ WebRender has a debugging feature that serializes most of the internal state in 
 This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the local directory:
   - on Linux, this is typically your home folder (`~/wr-capture`)
   - on MacOS, TODO
-  - on Windows, this would be the program files folder in which Nightly is installed. Typically it requires elevated privileges, so you'd need to run it as Administrator for the capture to appear.
+  - on Windows, this is `%appdata%\Local\`
 
 To replay the capture in wrench, use the `wrench load <capture-path>` command.
 
@@ -213,8 +213,6 @@ Some tools fail to work when DirectComposition is enabled on Windows. Disable it
 GPA system analyzer seems to work well. GTI Throughput numbers may have weird units (https://software.intel.com/en-us/forums/graphics-profiling-debugging-and-analysis/topic/848726).
 
 I was able to get frame capturing to work on Wrench on macOS by disabling SIP but the result did replay properly in the frame analysis tool.
-
-Frame capture will work on Windows if you disable the GPU process and direct composition.
 
 ## ThinCast
 
