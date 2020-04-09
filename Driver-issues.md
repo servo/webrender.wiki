@@ -209,6 +209,11 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
   - OS: macOS 10.15
   - Hardware: AMD
 
+### [Bug 1603783](https://bugzilla.mozilla.org/show_bug.cgi?id=1603783) PBO uploads with non-zero broken on AMD MacOS 10.15
+ - Descrition: See https://bugzilla.mozilla.org/show_bug.cgi?id=1603783#c2
+ - OS: MacOS 10.15
+ - Hardware: AMD
+
 ### [Bug 1591945](https://bugzilla.mozilla.org/show_bug.cgi?id=1591945) - Android emulator crash reading non-null-terminated shader sources with length argument.
  - Description: When the length argument in glShaderSource is not zero, the shader compiler should read up to the specified length instead of looking for `\0`. On the Android emulator this causes a crash. 
  - Platform: Android emulator.
