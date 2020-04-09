@@ -165,10 +165,21 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 
 ### [Bug 1505508](https://bugzilla.mozilla.org/show_bug.cgi?id=1505508) - glBlitFramebuffer and glCopyTex(Sub)Image* don't work correctly with texture arrays on Adreno
  - Description: On Adreno GPUs glBlitFramebuffer always writes to the 0th layer of a texture array, regardless of which layer is actually bound to the draw framebuffer. Similarily, glCopyTex(Sub)Image* always reads from the 0th layer. This means we cannot copy texture data directly from one texture array to another using these methods.
- - Workaround: glBlitFramebuffer from src layer in to a renderbuffer, then glCopyTexSubImage3D from renderbuffer to dst layer. This is an extra copy but will work everywhere. glCopyImageSubData would be the optimal workaround, but is not always available.
  - OS: Android
+ - Workaround: glBlitFramebuffer from src layer in to a renderbuffer, then glCopyTexSubImage3D from renderbuffer to dst layer. This is an extra copy but will work everywhere. glCopyImageSubData would be the optimal workaround, but is not always available.
 
-### [Bug 1505871](https://bugzilla.mozilla.org/show_bug.cgi?id=1505871) - assignment to varying flat arrays inside switch statement of vertex shader suspected miscompile on Windows
+### [Bug 1513185](https://bugzilla.mozilla.org/show_bug.cgi?id=1513185#c1) Blitting from a texture array to the main framebuffer broken on Adreno 3xx
+ - Description: It seems like blitting layer i actually blits layers i..n, which means we're copying pixels a lot more times than we want to.
+ - OS Android
+ - Hardware: Adreno 3xx
+ - Workaround: At the moment we only blit from textrue arrays to framebuffer in the texture cache debug overlay. We might want to only ask it to blit layer 0 rather than 0..n.
+
+### [Bug 1513185](https://bugzilla.mozilla.org/show_bug.cgi?id=1513185#c1) Broken PBO uploads depending on stride on Adreno 3xx
+ - Description: PBO uploads where the stride is a multiple of 128 bytes always write the data to the 0th layer of a texture array.
+ - OS Android
+ - Hardware: Adreno 3xx
+
+### [Bug 1505871](https://bugzilla.mozilla.org/show_bug.cgi?id=1505871) - Assignment to varying flat arrays inside switch statement of vertex shader suspected miscompile on Windows
  - Description: On Windows there seems to be a miscompilation when assigning to a varying flat array inside a switch statement in a vertex shader. The assignments don't happen unless you do them outside the switch statement. See comment 34 of the bug for more details. 
  - Workaround: Move the assignment out of the switch statement.
  - OS: Windows
