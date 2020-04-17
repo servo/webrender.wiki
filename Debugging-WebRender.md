@@ -80,6 +80,11 @@ Sometimes Firefox is successfully launched from renderdoc but the connection clo
 
 Firefox's sandboxing can cause content processes to crash when renderdoc tries to attach to them. If this happens, set the `MOZ_DISABLE_CONTENT_SANDBOX` environment variable to `1` via renderdoc's application launch configuration.
 
+On Windows these may also help:
+* `gfx.webrender.enabled-no-gpu-process-with-angle-win` to true, and
+* `browser.launcherProcess.enabled` to false;
+* renderdoc can't see frames when rendering to DirectComposition, so disable it via `gfx.webrender.compositor` = false;
+
 Project: https://renderdoc.org/
 
 ## Shader debugging with Renderdoc
