@@ -133,7 +133,7 @@ WebRender has a debugging feature that serializes most of the internal state in 
 This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the local directory:
   - on Linux, this is typically your home folder (`~/wr-capture`)
   - on MacOS, TODO
-  - on Windows, this is `%appdata%\Local\`
+  - on Windows, this is `%localappdata%`
 
 To replay the capture in wrench, use the `wrench load <capture-path>` command.
 
