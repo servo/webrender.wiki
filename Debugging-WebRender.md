@@ -1,33 +1,64 @@
-# Links
+# Contents
+
+* [Links](#anchor_1)
+    * [Overviews](#anchor_2)
+    * [Tutorials](#anchor_3)
+    * [Graphics stack](#anchor_4)
+* [Tools](#anchor_5)
+    * [Overlay debugging](#anchor_6)
+    * [Wrench](#anchor_7)
+    * [Wrench in headless mode with os-mesa](#anchor_8)
+    * [WebRender debug server](#anchor_9)
+    * [Apitrace](#anchor_13)
+    * [RenderDoc](#anchor_14)
+    * [Shader debugging with Renderdoc](#anchor_15)
+    * [Mesa environment variables (Linux) ](#anchor_16)
+    * [LPGPU2](#anchor_17)
+    * [Event tracing for Windows (ETW)](#anchor_18)
+    * [Profiling with the Gecko profiler](#anchor_19)
+    * [Binary recording](#anchor_20)
+    * [Capture infrastructure](#anchor_21)
+    * [Tile view](#anchor_22)
+    * [Chasing infrastructure](#anchor_23)
+    * [GPUView](#anchor_24)
+    * [GPU vendor tools](#anchor_25)
+    * ["Show Overdraw" mode](#anchor_26)
+    * [DirectComposition](#anchor_27)
+    * [GPA](#anchor_28)
+    * [ThinCast](#anchor_29)
+
+(This TOC is created manually, please add new anchors if you add sections -- thanks).
+
+# Links<a name="anchor_1"></a>
 These are a few useful resources for hacking on WebRender.
 
-## Overviews
+## Overviews<a name="anchor_2"></a>
 
 * https://github.com/servo/webrender/wiki — high-level description of the architecture
 * https://github.com/servo/webrender/issues — bug list; feel free to comment if you're interested in helping out with something
 * https://air.mozilla.org/bay-area-rust-meetup-february-2016/ — talk explaining WebRender from a birds'-eye view
 
-## Tutorials
+## Tutorials<a name="anchor_3"></a>
 
 * https://github.com/servo/webrender/issues/3070 — step-by-step investigation of the plane splitting precision issue
 
-## Graphics stack
+## Graphics stack<a name="anchor_4"></a>
 
 * https://open.gl/ — modern OpenGL tutorial
 * https://www.opengl.org/wiki/ — very useful resource for exhaustive explanations of OpenGL features
 * The chromium/blink developers already try to use the gpu for drawing, see [here](https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome) some documentation of their implementation. 
 
-# Tools
+# Tools<a name="anchor_5"></a>
 
 Here is a list of useful tools to work on or with WebRender.
 
-## Overlay debugging
+## Overlay debugging<a name="anchor_6"></a>
 
 The ```RendererOption``` struct has a set of flags that can be set to enable displaying various debugging information on top of the rendered content. These can be toggled with keyboard shortcuts when running wrench or the examples (See the keyboard input handling code in [wrench/main.rs](https://github.com/servo/webrender/blob/master/wrench/src/main.rs)).
 
 There is a full overlay and a compact one. Some of the developers run with the latter ON constantly in day-to-day browsing with WR-enabled Gecko.
 
-## Wrench
+## Wrench<a name="anchor_7"></a>
 
 WebRender debugging and testing tool:
 
@@ -41,7 +72,7 @@ For graphics debugging, the following options are useful:
   -`--no-batch` disables combining multiple items into instanced draw calls, which means every quad/item is drawn separately, and it's easier to see the side effects.
   - `--angle` on Windows enables Angle library, forcing D3D11 to be used for rendering. GPU tools work much better with D3D11, providing pixel history and shader debugging.
 
-## Wrench in headless mode with os-mesa
+## Wrench in headless mode with os-mesa<a name="anchor_8"></a>
 
 wrench can be run using the `wrench/script/headless.py` to get a software GL-context which matches what runs in CI and has the advantage of being compatible with `rr`.
 
@@ -49,7 +80,7 @@ The script uses an optimized build by default, but a debug build can be used ins
 
 For example: `OPTIMIZED=false DEBUGGER=rr ./script/headless.py rawtest`
 
-## WebRender debug server
+## WebRender debug server<a name="anchor_9"></a>
 
 When compiled with the "debugger" feature flag, WebRender starts up a debug server that can be accessed with a browser. The web interface allows toggling overlay debugging information and visualizing useful information such as the display list, and batches.
 
@@ -64,13 +95,13 @@ cargo run -- show reftests/image/tile-size.yaml
 firefox ../debugger/index.html
 ```
 
-## Apitrace
+## Apitrace<a name="anchor_13"></a>
 
 Works out of the box.
 
 Project page: https://github.com/apitrace/apitrace
 
-## RenderDoc
+## RenderDoc<a name="anchor_14"></a>
 
 Works out of the box (almost). Allows inspecting the graphics state and individual draw calls. Doesn't provide shader debugging or pixel history on OpenGL.
 
@@ -87,30 +118,30 @@ On Windows these may also help:
 
 Project: https://renderdoc.org/
 
-## Shader debugging with Renderdoc
+## Shader debugging with Renderdoc<a name="anchor_15"></a>
 
 Renderdoc supports debugging shaders with D3D on Windows.
 
 Running a **debug build** of wrench **with the `--angle` option** makes it possible to use Renderdoc's pixel history feature and step into the HLSL version of the shaders which, while not being the original GLSL source, is a lot easier to step through than the shader assembly available in release builds.
 
-## Mesa environment variables (Linux) 
+## Mesa environment variables (Linux) <a name="anchor_16"></a>
 
 Mesa provides some useful environment variables, for example ```INTEL_DEBUG=perf``` adds performance logging to stdout.
 
 See http://www.mesa3d.org/envvars.html for a comprehensive list.
 
-## LPGPU2
+## LPGPU2<a name="anchor_17"></a>
 
 Helpful to track down power usage on Android: https://github.com/codeplaysoftware/LPGPU2-CodeXL
 
-## Event tracing for Windows (ETW)
+## Event tracing for Windows (ETW)<a name="anchor_18"></a>
 
 The builtin event tracing infrastructure records a lot of information that can be viewed with Windows Performance Analyzer. The UI is everything but user-friendly, however it can be useful to diagnose GPU performance issues related to synchronization primitives or resource contention which are often hard to diagnose with other tools.
 
 - https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/hh448229(v=win.10)
 - https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpa-step-by-step-guide
 
-## Profiling with the Gecko profiler
+## Profiling with the Gecko profiler<a name="anchor_19"></a>
 
 WebRender in Gecko is compatible with the built-in profiling infrastructure, however WebRender's threads are not recorded by default and must be added. The thread names to add in the profiler settings are:
 
@@ -123,11 +154,11 @@ You can copy and paste the following: `GeckoMain,Compositor,WRRenderBackend,WRSc
 
 To profile WebRender's startup, set the environment variables `MOZ_PROFILER_STARTUP=1` and `MOZ_PROFILER_STARTUP_FILTERS=Renderer,RenderBackend` (Add any other thread name you need to profile during startup)
 
-## Binary recording
+## Binary recording<a name="anchor_20"></a>
 
 WebRender allows dumping all incoming display lists in a binary file that can be re-played later, and individual frames can even be converted to YAML reftests. In order to use it from Gecko, it needs to be run with `ENABLE_WR_RECORDING=1` environment variable.
 
-## Capture infrastructure
+## Capture infrastructure<a name="anchor_21"></a>
 
 WebRender has a debugging feature that serializes most of the internal state in a way that can be replayed in wrench (and inspected manually by looking at the generated text files in [RON](https://github.com/ron-rs/ron) format).
 This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the local directory:
@@ -141,7 +172,7 @@ Note: there isn't currently a way to convert WR captures into YAML testcases.
 
 @kvark wrote some more info about the tool on [their blog](https://kvark.github.io/webrender/debug/ron/2018/01/23/wr-capture-infra.html).
 
-## Tile view
+## Tile view<a name="anchor_22"></a>
 
 The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.  It captures hundreds of frames of invalidation activity, so you can scrub the timeline to go back and inspect why the cache was invalidating.
 
@@ -172,7 +203,7 @@ The main two uses are:
 * shrink the view and shift it so you can see caching logic beyond the browser window -- how far ahead do we pre-render tiles? how long do they stay alive once scrolled out of view?  Maybe also useful for APZ, desktop zooming.
 
 
-## Chasing infrastructure
+## Chasing infrastructure<a name="anchor_23"></a>
 
 While capturing allows you to see a slice of the whole state at a particular point in the pipeline, more often than not we are only interested in a single item. There is logic in place to "chase" the processing of an individual primitive.
 
@@ -216,17 +247,17 @@ Here you can get a lot of valuable info to use in conjunction with regular debug
   - resulting local/screen rectangles
   - primitive header passed to GPU
 
-## GPUView
+## GPUView<a name="anchor_24"></a>
 
 GPUView works quite well and is good for getting lots of information. You can add additional annotations to gpuview traces using ID3DUserDefinedAnnotation or IDXGIInfoQueue. ANGLE's debug implementation uses ID3DUserDefinedAnnotation.
 
 GPUView uses regular Event Tracing for Windows infrastructure (see log.cmd). It's possible to load the resulting .etl files into Windows Performance Analyzer to get a hierarchical call stack of cpu usage using "CPU Usage (sampled)" analysis (inside "Computation").
 
-## GPU vendor tools
+## GPU vendor tools<a name="anchor_25"></a>
 
 GPU vendor tools such as nvidia nsight appear to fail to work with Firefox's multi-process structutre. A work-around is to capture a frame (WebRender's built-in capture) and attach the GPU tool to wrench replaying that capture.
 
-## "Show Overdraw" mode
+## "Show Overdraw" mode<a name="anchor_26"></a>
 
 In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:config` is not particularly user friendly when you can't see the text. To add a keyboard shortcut for it, open `about:config`, open the Web Console to get chrome privileged JavaScript, then paste the following:
 
@@ -234,11 +265,11 @@ In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:confi
 
 This makes Ctrl+Shift+5 toggle "Show Overdraw" mode. Note that you will usually need to have chrome have the focus (for example, by clicking in the URL bar) for this to work.
 
-## DirectComposition
+## DirectComposition<a name="anchor_27"></a>
 
 Some tools fail to work when DirectComposition is enabled on Windows. Disable it in about config if running into issues (pref gfx.webrender.compositor).
 
-## GPA
+## GPA<a name="anchor_28"></a>
 
 GPA system analyzer seems to work well. GTI Throughput numbers may have weird units (https://software.intel.com/en-us/forums/graphics-profiling-debugging-and-analysis/topic/848726).
 
@@ -255,10 +286,11 @@ I was able to get frame capturing to work on Wrench on macOS by disabling SIP bu
 
 Frame capture works in Windows if you disable the GPU process and the launcher process.
 
-## ThinCast
+## ThinCast<a name="anchor_29"></a>
 
 It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless.
 
 Parallels also supports translating D3D11 to Metal so could conceivably be used in a similar fashion.
 
 Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Video adapter". You can't add this adapter in the GUI anymore but can with `Add-VMRemoteFx3dVideoAdapter -VMName [vm_name]`. According to gpuview, the rdvgm.exe program ends up receiving these commands and running them. The performance of Hyper-V seems a lot worse than ThinCast and it's not clear how to trace rdvgm.exe
+
