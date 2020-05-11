@@ -143,15 +143,34 @@ Note: there isn't currently a way to convert WR captures into YAML testcases.
 
 ## Tile view
 
-The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.
+The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.  It captures hundreds of frames of invalidation activity, so you can scrub the timeline to go back and inspect why the cache was invalidating.
 
-After doing a frame capture (with picture caching enabled):
+First, capture by enabling webrender and enabling `gfx.webrender.debug.tile-cache-logging`.  This will start recording into a circular buffer of (currently) 500 frames.  The log records interning activity so that opaque intern-IDs can be converted back to readable descriptions.  This however requires that the frame on which the primitive was interned is still available in this circular buffer.  Thus a common workflow is to enable the logging flag, shut down the browser, and fire it up again with the page-to-be-investigated on the command line; then "quickly" repro the problem, and hit Ctrl-Shift-3 to get a wr-capture.  This would guarantee that all relevant information is in the logs.  If this is a bit too complicated or stressful to pull off reliably, the brute force method is to [enlarge the buffer](https://searchfox.org/mozilla-central/source/gfx/wr/webrender/src/render_backend.rs#823) in a local build by just throwing lots of memory at it.
 
+A single frame can easily be 500KB so it adds up very quickly when scrolling at 60FPS. Also, due to the size, saving the wr-capture takes some time.  Meanwhile the UI locks up, so you can use the mouse to highlight chrome and when highlights start working again, the save is done.  Don't press Ctrl-W or Alt-F4 as that may be processed asynchronously and you'll have an incomplete capture.
+
+When done, you'll have a `.../wr-capture/tile_cache` folder with `*.ron` files.  Next run (in `gfx/wr/tileview`):
 ```
-cd tileview
-cargo run --release -- /foo/bar/wr-capture/tilecache /tmp/tilecache
-firefox /tmp/tilecache/index.html
+cargo run --release -- /foo/bar/wr-capture/tile_cache /tmp/analysis
 ```
+If it doesn't work, make sure your capture is complete, and make sure you added `tile_cache/` to the input folder path.
+
+You can use `firefox /tmp/analysis/index.html` to view the result; but some features require a server due to origin scripting limitations: `python -m SimpleHTTPServer 8000` (from `/tmp/analysis`) and then open `localhost:8000` instead.
+For example, the checkboxes to toggle slice visibility need this.
+
+The command line takes an optional scale parameter; and if you provide a scale, a further optional 2 numbers, an X and Y offset in pixels:
+```
+cargo run capture/tile_cache/ /tmp/foo 0.5
+cargo run capture/tile_cache/ /tmp/foo 0.5 100 300
+```
+
+<img width="500" alt="tileview_demo" src="https://user-images.githubusercontent.com/58791359/81595998-31dac180-9378-11ea-8ed9-0b85ff48a7cc.png">
+
+
+The main two uses are:
+* compensate for DPI scaling.  Capturing a browser at 150% DPI and doing a playback at 150% doesn't look right; use 0.6 scale to undo double scaling.
+* shrink the view and shift it so you can see caching logic beyond the browser window -- how far ahead do we pre-render tiles? how long do they stay alive once scrolled out of view?  Maybe also useful for APZ, desktop zooming.
+
 
 ## Chasing infrastructure
 
