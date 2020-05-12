@@ -161,10 +161,7 @@ WebRender allows dumping all incoming display lists in a binary file that can be
 ## Capture infrastructure<a name="anchor_21"></a>
 
 WebRender has a debugging feature that serializes most of the internal state in a way that can be replayed in wrench (and inspected manually by looking at the generated text files in [RON](https://github.com/ron-rs/ron) format).
-This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the local directory:
-  - on Linux, this is typically your home folder (`~/wr-capture`)
-  - on MacOS, TODO
-  - on Windows, this is `%localappdata%`
+This is integrated in Firefox Nightly and can be used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the current user's *home* directory. If an existing capture is there, we'll append a suffix number like `wr-capture.1`, `wr-capture.2`, and so forth, to avoid overwrites.
 
 To replay the capture in wrench, use the `wrench load <capture-path>` command.
 
