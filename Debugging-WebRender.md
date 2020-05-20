@@ -26,6 +26,7 @@
     * [DirectComposition](#anchor_27)
     * [GPA](#anchor_28)
     * [ThinCast](#anchor_29)
+    * [Tracy](#anchor_tracy)
 
 (This TOC is created manually, please add new anchors if you add sections -- thanks).
 
@@ -291,3 +292,17 @@ Parallels also supports translating D3D11 to Metal so could conceivably be used 
 
 Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Video adapter". You can't add this adapter in the GUI anymore but can with `Add-VMRemoteFx3dVideoAdapter -VMName [vm_name]`. According to gpuview, the rdvgm.exe program ends up receiving these commands and running them. The performance of Hyper-V seems a lot worse than ThinCast and it's not clear how to trace rdvgm.exe
 
+## Tracy<a name="anchor_tracy"></a>
+
+Tracy is a performance analysis tool similar to RAD Telemetry; it's not sampling based but uses function scope markup.
+The wrapping crate is [`tracy_rs`](https://docs.rs/tracy-rs/0.1.0/tracy_rs/) and the macro is `profile_scope!` ([the patch](https://hg.mozilla.org/integration/autoland/rev/f8203119cca4)).
+
+[Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
+
+### On Windows
+
+On Windows the build instructions in the PDF are out of date, run `trace\vcpkg\install_vcpkg_dependencies.bat` instead. It might install vcpkg if you don't have it yet, if that breaks you can [do so manually](https://docs.microsoft.com/en-us/cpp/build/vcpkg?view=vs-2019).
+
+Then build `tracy\library\win32\TracyProfiler.sln` (Release x64) and add a `WR_TRACY_PATH` environment variable to point at the resulting `TracyProfiler.dll`.
+
+If you build and run `tracy\profiler\build\win32\Tracy.sln` and press 'Connect', you can test if things work on the Rust side when that 'Waiting for connection...' dialog changes into a live view.  Showing a YAML file with Wrench seems to work out of the box (with the above env-var set).
