@@ -299,6 +299,12 @@ The wrapping crate is [`tracy_rs`](https://docs.rs/tracy-rs/0.1.0/tracy_rs/) and
 
 [Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
 
+For Firefox, profiling must be enabled:
+
+1. add `"profiler"` to the list of `features=` under `[dependencies.webrender]` in [`gfx/webrender_bindings/Cargo.toml`](https://searchfox.org/mozilla-central/source/gfx/webrender_bindings/Cargo.toml#30);
+2. run `./mach vendor rust --ignore-modified` to fix any compile errors due to missing crates;
+
+
 ### On Windows
 
 On Windows the build instructions in the PDF are out of date, run `trace\vcpkg\install_vcpkg_dependencies.bat` instead. It might install vcpkg if you don't have it yet, if that breaks you can [do so manually](https://docs.microsoft.com/en-us/cpp/build/vcpkg?view=vs-2019).
