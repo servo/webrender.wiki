@@ -300,7 +300,8 @@ The wrapping crate is [`tracy_rs`](https://docs.rs/tracy-rs/0.1.0/tracy_rs/) and
 [Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
 In TracyProfiler.cpp, around line 80 add a `#define TRACY_DELAYED_INIT` (it's already there `#ifdef __APPLE__`).
 
-(Reason: we create our worker threads in bindings.rs before lazy-loading the Tracy DLL in Renderer::new; this breaks some thread_local setup, and as a result `profile_scope!` on a worker thread crashes.  Loading the DLL earlier, in bindings, also doesn't work so well.  So this is the easiest workaround and seems to work, at some performance cost).
+(Reason: we create our worker threads in bindings.rs _before_ lazy-loading the Tracy DLL in `Renderer::new`. The DLL uses `thread_local` globals to create a [producer queue per thread](https://moodycamel.com/blog/2014/detailed-design-of-a-lock-free-queue.htm) for [the underlying MPMC queue](https://github.com/cameron314/concurrentqueue). Thus earlier threads missed this step; the solution is to use function-scope thread locals, which is what the #define does.
+Loading the DLL earlier, in bindings, also crashed the GPU process -- I didn't investigate further since the workaround is OK, at some performance cost).
 
 For Firefox, profiling must be enabled:
 
