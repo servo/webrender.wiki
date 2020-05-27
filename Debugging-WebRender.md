@@ -295,7 +295,7 @@ Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Vide
 ## Tracy<a name="anchor_tracy"></a>
 
 Tracy is a performance analysis tool similar to RAD Telemetry; it's not sampling based but uses function scope markup.
-The wrapping crate is [`tracy_rs`](https://docs.rs/tracy-rs/0.1.0/tracy_rs/) and the macro is `profile_scope!` ([the patch](https://hg.mozilla.org/integration/autoland/rev/f8203119cca4)).
+The wrapping crate is `tracy_rs` ([doc](https://docs.rs/tracy-rs/0.1.0/tracy_rs/), [github](https://github.com/gw3583/tracy-rs)) and the macro is `profile_scope!` ([the patch](https://hg.mozilla.org/integration/autoland/rev/f8203119cca4)).
 
 [Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
 In TracyProfiler.cpp, around line 80 add a `#define TRACY_DELAYED_INIT` (it's already there `#ifdef __APPLE__`).
