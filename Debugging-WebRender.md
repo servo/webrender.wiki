@@ -298,6 +298,9 @@ Tracy is a performance analysis tool similar to RAD Telemetry; it's not sampling
 The wrapping crate is [`tracy_rs`](https://docs.rs/tracy-rs/0.1.0/tracy_rs/) and the macro is `profile_scope!` ([the patch](https://hg.mozilla.org/integration/autoland/rev/f8203119cca4)).
 
 [Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
+In TracyProfiler.cpp, around line 80 add a `#define TRACY_DELAYED_INIT` (it's already there `#ifdef __APPLE__`).
+
+(Reason: we create our worker threads in bindings.rs before lazy-loading the Tracy DLL in Renderer::new; this breaks some thread_local setup, and as a result `profile_scope!` on a worker thread crashes.  Loading the DLL earlier, in bindings, also doesn't work so well.  So this is the easiest workaround and seems to work, at some performance cost).
 
 For Firefox, profiling must be enabled:
 
