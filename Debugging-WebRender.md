@@ -304,12 +304,20 @@ Before building, in TracyProfiler.cpp add a `#define TRACY_DELAYED_INIT` (it's a
 (Reason: we create our worker threads in bindings.rs _before_ lazy-loading the Tracy DLL in `Renderer::new`. The DLL uses `thread_local` globals to create a [producer queue per thread](https://moodycamel.com/blog/2014/detailed-design-of-a-lock-free-queue.htm) for [the underlying MPMC queue](https://github.com/cameron314/concurrentqueue). Thus earlier threads missed this step; the solution is to use function-scope thread locals, which is what the #define does.
 Loading the DLL earlier, in bindings, also crashed the GPU process -- I didn't investigate further since the workaround is OK, at some performance cost).
 
+On unix systems, build with `make release`:
+ - The profiler UI executable under `profiler/build/unix`,
+ - The shared library under `library/unix`.
+
 For Firefox, profiling must be enabled:
 
 1. add `"profiler"` to the list of `features=` under `[dependencies.webrender]` in [`gfx/webrender_bindings/Cargo.toml`](https://searchfox.org/mozilla-central/source/gfx/webrender_bindings/Cargo.toml#30);
 2. run `./mach vendor rust --ignore-modified` to fix any compile errors due to missing crates;
 
 Then, `export WR_TRACY_PATH` to point the DLL/so built earlier.
+
+To use the profiler, start Firefox, start tracy's executable and connect to the default address (`127.0.0.1`).
+
+The steps above also work with wrench.
 
 ### On Windows
 
