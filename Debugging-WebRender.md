@@ -297,8 +297,9 @@ Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Vide
 Tracy is a performance analysis tool similar to RAD Telemetry; it's not sampling based but uses function scope markup.
 The wrapping crate is `tracy_rs` ([doc](https://docs.rs/tracy-rs/0.1.0/tracy_rs/), [github](https://github.com/gw3583/tracy-rs)) and the macro is `profile_scope!` ([the patch](https://hg.mozilla.org/integration/autoland/rev/f8203119cca4)).
 
-[Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.
-In TracyProfiler.cpp, around line 80 add a `#define TRACY_DELAYED_INIT` (it's already there `#ifdef __APPLE__`).
+[Download Tracy from source](https://github.com/wolfpld/tracy) and build locally.  There are two solutions to build (on Windows, not sure about other platforms): `Tracy.sln` is the UI viewer/analysis tool, `TracyProfiler.sln` is the DLL for Firefox.
+
+Before building, in TracyProfiler.cpp add a `#define TRACY_DELAYED_INIT` (it's already there `#ifdef __APPLE__`, around line 80).
 
 (Reason: we create our worker threads in bindings.rs _before_ lazy-loading the Tracy DLL in `Renderer::new`. The DLL uses `thread_local` globals to create a [producer queue per thread](https://moodycamel.com/blog/2014/detailed-design-of-a-lock-free-queue.htm) for [the underlying MPMC queue](https://github.com/cameron314/concurrentqueue). Thus earlier threads missed this step; the solution is to use function-scope thread locals, which is what the #define does.
 Loading the DLL earlier, in bindings, also crashed the GPU process -- I didn't investigate further since the workaround is OK, at some performance cost).
@@ -308,6 +309,7 @@ For Firefox, profiling must be enabled:
 1. add `"profiler"` to the list of `features=` under `[dependencies.webrender]` in [`gfx/webrender_bindings/Cargo.toml`](https://searchfox.org/mozilla-central/source/gfx/webrender_bindings/Cargo.toml#30);
 2. run `./mach vendor rust --ignore-modified` to fix any compile errors due to missing crates;
 
+Then, `export WR_TRACY_PATH` to point the DLL/so built earlier.
 
 ### On Windows
 
@@ -315,4 +317,4 @@ On Windows the build instructions in the PDF are out of date, run `trace\vcpkg\i
 
 Then build `tracy\library\win32\TracyProfiler.sln` (Release x64) and add a `WR_TRACY_PATH` environment variable to point at the resulting `TracyProfiler.dll`.
 
-If you build and run `tracy\profiler\build\win32\Tracy.sln` and press 'Connect', you can test if things work on the Rust side when that 'Waiting for connection...' dialog changes into a live view.  Showing a YAML file with Wrench seems to work out of the box (with the above env-var set).
+If you build and run `tracy\profiler\build\win32\Tracy.sln` and press 'Connect', you can test if things work on the Rust side when that 'Waiting for connection...' dialog changes into a live view.  Showing a YAML file with Wrench seems to work out of the box (with the above env-var set) so that's an easier-than-Firefox test case.
