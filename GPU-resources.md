@@ -1,2 +1,2 @@
 ## Intel
-[Performance Characterisation and Simulation of Intel’s Integrated GPU Architecture](http://comparch.gatech.edu/hparch/papers/gera_ispass18.pdf)
+[Performance Characterisation and Simulation of Intel’s Integrated GPU Architecture](http://comparch.gatech.edu/hparch/papers/gera_ispass18.pdf) - See also [slides](http://comparch.gatech.edu/hparch/papers/gera_ispass18_slides.pdf)
