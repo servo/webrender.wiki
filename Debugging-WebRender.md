@@ -170,6 +170,8 @@ Note: there isn't currently a way to convert WR captures into YAML testcases.
 
 @kvark wrote some more info about the tool on [their blog](https://kvark.github.io/webrender/debug/ron/2018/01/23/wr-capture-infra.html).
 
+To successfully replay the captures it's currently required to turn off the native compositor and set gfx.webrender.max-partial-present-rects=0
+
 ## Tile view<a name="anchor_22"></a>
 
 The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.  It captures hundreds of frames of invalidation activity, so you can scrub the timeline to go back and inspect why the cache was invalidating.
