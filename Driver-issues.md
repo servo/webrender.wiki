@@ -229,7 +229,6 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: use a define instead of a function
  - Platform: macOS
 
-
 ### [Bug 1601060](https://bugzilla.mozilla.org/show_bug.cgi?id=1601060) - Shader compilation error when masking a signed integer.
  - Description: If the bit mask is a literal that can't be represented as a signed integer, some shader compilers detect it and throw an error about the overflow.
  - Workarounds: avoid masks that involve the sign bit or make sure the involved integers are unsigned.
@@ -242,3 +241,9 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### The number of layers in a texture array affects rendering ([bug 1616901](https://bugzilla.mozilla.org/show_bug.cgi?id=1616901))
  - Description: Changing the number of allocated layers in the texture cache's texture array caused a lot of fuzzy differences in reftests on Android and Mac. We suspect that it affects some arithmetic behind texture coordinates and sampling.
  - Platforms: Android, Mac
+
+### [Bug 1652763](https://bugzilla.mozilla.org/show_bug.cgi?id=1652763) - Glitches on macOS Intel with clears
+ - Description: when we stop using per-vertex attributes, scissored clears become occasionally broken.
+ - Workaround: use quad drawing instead of scissored clears
+ - OS: MacOS 10.15
+ - Hardware: AMD
