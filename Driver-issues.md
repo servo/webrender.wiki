@@ -246,4 +246,10 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Description: when we stop using per-vertex attributes, scissored clears become occasionally broken.
  - Workaround: use quad drawing instead of scissored clears
  - OS: MacOS 10.15
- - Hardware: AMD
+ - Hardware: Intel
+
+### [Bug 1640960](https://bugzilla.mozilla.org/show_bug.cgi?id=1640960) - FBO readback is broken on macOS Intel in some contexts
+ - Description: when we stop using per-vertex attributes, FBO readbacks *mostly* don't work
+ - Workaround: bind a VAO with the first attribute enabled (per-vertex) before doing the readback
+ - OS: MacOS 10.15
+ - Hardware: Intel
