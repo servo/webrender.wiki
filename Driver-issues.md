@@ -253,3 +253,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
  - Workaround: bind a VAO with the first attribute enabled (per-vertex) before doing the readback
  - OS: MacOS 10.15
  - Hardware: Intel
+
+### [Bug 1640960](https://bugzilla.mozilla.org/show_bug.cgi?id=1640960) - SSBO updates are sometimes broken on OsMesa
+  - Description: when enabling the SSBO path instead of instanced attributes, sometimes the data appears corrupted when read by shaders. Presumably, this happens if it exceeds a certain size.
+  - Workaround: don't use SSBO path on OsMesa
