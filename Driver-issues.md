@@ -257,3 +257,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1640960](https://bugzilla.mozilla.org/show_bug.cgi?id=1640960) - SSBO updates are sometimes broken on OsMesa
   - Description: when enabling the SSBO path instead of instanced attributes, sometimes the data appears corrupted when read by shaders. Presumably, this happens if it exceeds a certain size.
   - Workaround: don't use SSBO path on OsMesa
+
+### ARB_base_instance availability
+  - Description: Not a bug per say, but impacts design decisions. Despite existing since 2011, we can't rely on [base-instance](https://www.khronos.org/registry/OpenGL/extensions/ARB/ARB_base_instance.txt) everywhere, making it hard to group multiple batches into large vertex buffers.
+  - Workaround: [Bug 1640960](https://bugzilla.mozilla.org/show_bug.cgi?id=1640960)
