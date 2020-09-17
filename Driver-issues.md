@@ -261,3 +261,7 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### ARB_base_instance availability
   - Description: Not a bug per say, but impacts design decisions. Despite existing since 2011, we can't rely on [base-instance](https://www.khronos.org/registry/OpenGL/extensions/ARB/ARB_base_instance.txt) everywhere, making it hard to group multiple batches into large vertex buffers.
   - Workaround: [Bug 1640960](https://bugzilla.mozilla.org/show_bug.cgi?id=1640960)
+
+### [Bug 1663355](https://bugzilla.mozilla.org/show_bug.cgi?id=1663355) and [Bug 1558374](https://bugzilla.mozilla.org/show_bug.cgi?id=1558374) - Partial updates to offscreen render targets sometimes fail on Mali-Gxx
+  - Description: Partial updates to offscreen render targets can fail (leaving previous texture contents or a mixture of old and new behind). The pattern of stale content appears to be in small squares, perhaps 16x16 indicating a bug in Mali's tiler.
+  - Workaround: Clear entire render target (with scissor test disabled) before rendering
