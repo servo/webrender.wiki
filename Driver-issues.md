@@ -265,3 +265,5 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1663355](https://bugzilla.mozilla.org/show_bug.cgi?id=1663355) and [Bug 1558374](https://bugzilla.mozilla.org/show_bug.cgi?id=1558374) - Partial updates to offscreen render targets sometimes fail on Mali-Gxx
   - Description: Partial updates to offscreen render targets can fail (leaving previous texture contents or a mixture of old and new behind). The pattern of stale content appears to be in small squares, perhaps 16x16 indicating a bug in Mali's tiler.
   - Workaround: Clear entire render target (with scissor test disabled) before rendering
+
+### [Bug 1663344](https://bugzilla.mozilla.org/show_bug.cgi?id=1663344) brush_blend vertex shader switch statement miscompiles when lowered to if chain by glslopt.
