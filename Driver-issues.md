@@ -267,3 +267,4 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
   - Workaround: Clear entire render target (with scissor test disabled) before rendering
 
 ### [Bug 1663344](https://bugzilla.mozilla.org/show_bug.cgi?id=1663344) - brush_blend vertex shader switch statement miscompiles on Intel Gen6 when lowered to if chain by glslopt.
+ - Workaround manually lower the switch statement into an if chain to avoid glslopt doing it.
