@@ -150,6 +150,16 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [#1679700](https://bugzilla.mozilla.org/show_bug.cgi?id=1679700) - Mac glsl compiler bug with integer comparison (take three).
 - Description: Might be the same as the previous item. The GLSL compiler produces undefined results when comparing for equality with a constant (not necessarily large).
 - Workaround: Casted the integer to a float before doing the comparison
+- Broken code:
+```glsl
+vec3 get_yuv_offset_vector(int color_space) {
+    if (color_space == YUV_COLOR_SPACE_IDENTITY) {
+        return vec3(0.0, 0.0, 0.0);
+    } else {
+        return vec3(0.06275, 0.50196, 0.50196);
+    }
+}
+```
 - OS: macOS 10.15/11.0
 - Hardware: Intel HD Graphics
 
