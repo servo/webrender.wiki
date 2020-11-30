@@ -140,14 +140,27 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 - OS: Mac
 - Vendors:Intel
 - Driver versions: Intel Graphics 550, 6100
+- Broken code:
+```glsl
+    if (index == 0x7FFF) { //special sentinel task index
+       ...
+    } else {
+```
 
 ### [#3540](https://github.com/servo/webrender/pull/3540) - Mac glsl compiler bug with integer comparison (take two).
 - Description: Might be the same as the previous item. The GLSL compiler produces undefined results when comparing for equality with a constant (not necessarily large).
 - Workaround: Replaced the `if` branch with a `switch` statement.
 - OS: Mac (Mojave)
 - Hardware: Intel HD Graphics 515 (not reproduced on  Intel Iris Pro 1536 MB, Mac High Sierra)
-
-### [#1679700](https://bugzilla.mozilla.org/show_bug.cgi?id=1679700) - Mac glsl compiler bug with integer comparison (take three).
+- Broken code:
+```glsl
+        if (raster_space == RASTER_SCREEN) {
+           ...
+        } else {
+           ...
+        }
+```
+### [Bug 1679700](https://bugzilla.mozilla.org/show_bug.cgi?id=1679700) - Mac glsl compiler bug with integer comparison (take three).
 - Description: Might be the same as the previous item. The GLSL compiler produces undefined results when comparing for equality with a constant (not necessarily large).
 - Workaround: Casted the integer to a float before doing the comparison
 - Broken code:
