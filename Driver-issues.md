@@ -275,6 +275,10 @@ EE r600_shader.c:183 r600_pipe_shader_create - translation from TGSI failed !
 ### [Bug 1663344](https://bugzilla.mozilla.org/show_bug.cgi?id=1663344) - brush_blend vertex shader switch statement miscompiles on Intel Gen6 when lowered to if chain by glslopt.
  - Workaround manually lower the switch statement into an if chain to avoid glslopt doing it.
 
+### [Bug 1678924](https://bugzilla.mozilla.org/show_bug.cgi?id=1678924) - yuv vertex shader switch statement miscompiles on Intel Gen6 when lowered to if chain by glslopt.
+ - Likely the same problem as [bug 1663344](https://bugzilla.mozilla.org/show_bug.cgi?id=1663344).
+ - Workaround manually lower the switch statement into an if chain to avoid glslopt doing it.
+
 ### [Bug 1669960](https://bugzilla.mozilla.org/show_bug.cgi?id=1669960) - Using glBlitFramebuffers to copy picture cache textures results in corruption on Mali-Gxx
   - Description: Using the glBlitFramebuffers path in `blit_renderable_texture` results in some visual artefacts and blurry text when scrolling.
   - Workaround: use glCopyImageSubData path
