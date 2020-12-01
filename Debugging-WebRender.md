@@ -57,7 +57,7 @@ Here is a list of useful tools to work on or with WebRender.
 
 The ```RendererOption``` struct has a set of flags that can be set to enable displaying various debugging information on top of the rendered content. These can be toggled with keyboard shortcuts when running wrench or the examples (See the keyboard input handling code in [wrench/main.rs](https://github.com/servo/webrender/blob/master/wrench/src/main.rs)).
 
-In Firefox the integrated profiler overlay can be enabled via the pref `gfx.webrender.debug.profiler`. The content displayed by the profiler depends on the profiler ui string defined by the `gfx.webrender.debug.profiler-ui` pref. The profiler ui string syntax is explained at the top of profiler.rs. It allows selecting what information to show and laying it out on screen in rows and columns.
+In Firefox the integrated profiler overlay can be enabled via the pref `gfx.webrender.debug.profiler`. The content displayed by the profiler depends on the profiler ui string defined by the `gfx.webrender.debug.profiler-ui` pref. The profiler ui string syntax is explained at the top of [profiler.rs](https://github.com/servo/webrender/blob/master/webrender/src/profiler.rs). It allows selecting what information to show and laying it out on screen in rows and columns.
 
 By default counters are shown as average and max values over half a second. When prefixed with "#", a counter will be show as a graph, and when prefied with "*", a counter is shown as a change indicator. For example the "Rasterized glyphs" counter is only set when some glyphs are rasterized, so one can write "*Rasterized glyphs" in the profiler ui string to see when it happens, while "#Rasterized glyphs" will plot the number of rasterized glyphs over a number of frames in a graph.
 
