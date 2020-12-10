@@ -296,7 +296,7 @@ Frame capture works in Windows if you disable the GPU process and the launcher p
 
 ## ThinCast<a name="anchor_29"></a>
 
-It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless.
+It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless. There are no frame boundaries so it makes the trace unwieldy.
 
 Parallels also supports translating D3D11 to Metal so could conceivably be used in a similar fashion.
 
