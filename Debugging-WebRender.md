@@ -302,6 +302,8 @@ Parallels also supports translating D3D11 to Metal so could conceivably be used 
 
 Hyper-V also supports some kind of graphics pass-through using "RemoteFX 3D Video adapter". You can't add this adapter in the GUI anymore but can with `Add-VMRemoteFx3dVideoAdapter -VMName [vm_name]`. According to gpuview, the rdvgm.exe program ends up receiving these commands and running them. The performance of Hyper-V seems a lot worse than ThinCast and it's not clear how to trace rdvgm.exe
 
+VMWare Player supports D3D11 but it looks like the actual drawing gets done with vmware-vmx.exe. I don't know how get it captured.
+
 ## Tracy<a name="anchor_tracy"></a>
 
 Tracy is a performance analysis tool similar to RAD Telemetry; it's not sampling based but uses function scope markup.
