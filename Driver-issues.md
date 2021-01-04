@@ -305,3 +305,9 @@ vec3 get_yuv_offset_vector(int color_space) {
 ### [Bug 1669960](https://bugzilla.mozilla.org/show_bug.cgi?id=1669960) - Using glBlitFramebuffers to copy picture cache textures results in corruption on Mali-Gxx
   - Description: Using the glBlitFramebuffers path in `blit_renderable_texture` results in some visual artefacts and blurry text when scrolling.
   - Workaround: use glCopyImageSubData path
+
+### [Bug 1683936](https://bugzilla.mozilla.org/show_bug.cgi?id=1683936) - Persistently mapped buffer uploads failure on Andoid 6 Adreno
+ - Description: There is a driver bug on old versions of the Adreno driver which prevents usage of persistenly mapped buffers for texture
+uploads. Creating and mapping the buffer works correctly, but attempting to upload to a texture from the buffer results in an error due to the buffer still being mapped. No texture data is uploaded, essentially meaning that we do not render anything at all.
+ - OS: Android 6
+ - Hardware: Adreno (4xx and 5xx at least, maybe more versions).
