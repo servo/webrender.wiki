@@ -294,6 +294,8 @@ I was able to get frame capturing to work on Wrench on macOS by disabling SIP bu
 
 Frame capture works in Windows if you disable the GPU process and the launcher process.
 
+Here's a success story from using GPA: https://bugzilla.mozilla.org/show_bug.cgi?id=1663387#c9
+
 ## ThinCast<a name="anchor_29"></a>
 
 It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless. There are no frame boundaries so it makes the trace unwieldy.
