@@ -296,6 +296,10 @@ Frame capture works in Windows if you disable the GPU process and the launcher p
 
 Here's a success story from using GPA: https://bugzilla.mozilla.org/show_bug.cgi?id=1663387#c9
 
+Old versions of GPA (2012 R1) support G45 but I was unable to find this or earlier releases.
+
+http://registrationcenter-download.intel.com/akdlm/irc_nas/4211/gpa_14.2_release_225646_windows.exe is the earliest release I could find.
+
 ## ThinCast<a name="anchor_29"></a>
 
 It is possible to get a system wide apitrace using ThinCast. ThinCast is a fork of VirtualBox that includes a D3D11 driver that will forward the driver calls out of the VM and translate them into regular D3D11. This can be done by apitracing VBoxHeadless. There are no frame boundaries so it makes the trace unwieldy.
