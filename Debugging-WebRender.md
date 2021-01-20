@@ -259,6 +259,15 @@ GPUView works quite well and is good for getting lots of information. You can ad
 
 GPUView uses regular Event Tracing for Windows infrastructure (see log.cmd). It's possible to load the resulting .etl files into Windows Performance Analyzer to get a hierarchical call stack of cpu usage using "CPU Usage (sampled)" analysis (inside "Computation").
 
+To install and run gpuview:
+ - Download the Windows Assessment and Deployment Kit (Windows ADK) for Windows 10
+ - Open a command prompt as admin
+ - Go to the directory: C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview
+ - Start a trace by running log.cmd, and stop it by running log.cmd again.
+ - If your computer is using a non en-us locale, it's likely that log.cmd failed with an error 4000 message confusingly translated to your language. If so you will have to fix log.cmd as described in: https://www.yosoygames.com.ar/wp/2016/09/solving-gpuview-4000-was-unexpected-at-this-time-error/
+ - Once you have successfully captured a trace, the generated file with with all of the useful information is Merged.etl.
+ - Open it in gpuview, and try to make sense of its UI as much as you can.
+
 To get GPUView (3.52.8.41) for Windows 7 you can use the Windows 7 SDK from here https://www.microsoft.com/en-ca/download/details.aspx?id=8279 to install "Windows Performance Toolkit". It's recommended that you edit the `EventsForStackTrace.txt` file in the gpuview directory to remove `SyscallEnter` and `SyscallExit` as doing a stackwalk on every syscall (e.g. QueryPerformanceCounter) can make them show up as more expensive then they would typically be.
 
 ## GPU vendor tools<a name="anchor_25"></a>
