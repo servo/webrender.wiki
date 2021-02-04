@@ -315,3 +315,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1688017](https://bugzilla.mozilla.org/show_bug.cgi?id=1688017) - Crashes playing video on twitter (and other sites) on Mali-G76
  - Description: Seeing high volume of driver crashes on Mali-G76. 2 users reported they can reproduce when attempting to play video on twitter.
  - Workaround: Disable webrender for time being. Still need to investigate and find out more details.
+
+### [Bug 1690027](https://bugzilla.mozilla.org/show_bug.cgi?id=1690027)
+ - Description: Using texelFetchOffset on Mac Intel causes miscompilations. This was the root cause of a number of bugs above.
+
+### [Bug 1690689](https://bugzilla.mozilla.org/show_bug.cgi?id=1690689)
+ - Description: Removing an integer comparison workaround caused a bug on Intel Gen6 on Windows (maybe only Win10)
