@@ -312,9 +312,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - OS: Android 6
  - Hardware: Adreno (4xx and 5xx at least, maybe more versions).
 
-### [Bug 1688017](https://bugzilla.mozilla.org/show_bug.cgi?id=1688017) - Crashes playing video on twitter (and other sites) on Mali-G76
- - Description: Seeing high volume of driver crashes on Mali-G76. 2 users reported they can reproduce when attempting to play video on twitter.
- - Workaround: Disable webrender for time being. Still need to investigate and find out more details.
+### [Bug 1688017](https://bugzilla.mozilla.org/show_bug.cgi?id=1688017) - Crashes playing video on twitter (and other sites) on Mali-G76 and G72 on Android 11
+ - Description: Crashes in glDrawElements when using brush_image_TEXTURE_EXTERNAL shader. Caused by the textureSize(samplerExternalOES) call in the vertex shader without any sample calls. Tricking the driver in to thinking the texture may be sampled avoids the crash.
+ - Workaround: Sample from the texture in the vertex shader. (In a dynamic branch that is not taken is fine, as long as the compiler doesn't optimize it away)
 
 ### [Bug 1690027](https://bugzilla.mozilla.org/show_bug.cgi?id=1690027)
  - Description: Using texelFetchOffset on Mac Intel causes miscompilations. This was the root cause of a number of bugs above.
