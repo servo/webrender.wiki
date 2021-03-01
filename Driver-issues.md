@@ -321,3 +321,10 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 
 ### [Bug 1690689](https://bugzilla.mozilla.org/show_bug.cgi?id=1690689)
  - Description: Removing an integer comparison workaround caused a bug on Intel Gen6 on Windows (maybe only Win10)
+
+### [Bug 1679681](https://bugzilla.mozilla.org/show_bug.cgi?id=1679681) - Texture array shader variant incorrectly used on AMD+Linux
+ - Description: Texture array shader seem to be used instead of the texture 2D one, causing gltiches.
+ - Workaround: Removed the texture array shader variants. 
+ - Hardware: AMD R600
+ - OS: Linux
+ - See also: Bug 1673939
