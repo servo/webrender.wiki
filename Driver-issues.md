@@ -302,9 +302,9 @@ vec3 get_yuv_offset_vector(int color_space) {
  - Likely the same problem as [bug 1663344](https://bugzilla.mozilla.org/show_bug.cgi?id=1663344).
  - Workaround manually lower the switch statement into an if chain to avoid glslopt doing it.
 
-### [Bug 1669960](https://bugzilla.mozilla.org/show_bug.cgi?id=1669960) - Using glBlitFramebuffers to copy picture cache textures results in corruption on Mali-Gxx
-  - Description: Using the glBlitFramebuffers path in `blit_renderable_texture` results in some visual artefacts and blurry text when scrolling.
-  - Workaround: use glCopyImageSubData path
+### [Bug 1677757](https://bugzilla.mozilla.org/show_bug.cgi?id=1677757) - Using glBlitFramebuffers with GL_LINEAR filter to copy GPU cache texture (RGBAF32 format) results in corruption on Mali-Txxx and Mali-Gxx
+  - Description: Using the glBlitFramebuffers path in `blit_renderable_texture` with GL_LINEAR filter results in some visual artefacts and blurry text when the GPU cache is resized.
+  - Workaround: use glCopyImageSubData or GL_NEAREST filter
 
 ### [Bug 1683936](https://bugzilla.mozilla.org/show_bug.cgi?id=1683936) - Persistently mapped buffer uploads failure on Andoid 6 Adreno
  - Description: There is a driver bug on old versions of the Adreno driver which prevents usage of persistenly mapped buffers for texture
@@ -328,3 +328,7 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Hardware: AMD R600
  - OS: Linux
  - See also: Bug 1673939
+
+### [Bug 1695912](https://bugzilla.mozilla.org/show_bug.cgi?id=1695912) - Some Adreno 3xx drivers do not pack varyings as efficiently as they should
+  - Description: Errors in glLinkProgram for some shaders due to varyings not fitting in 16 vectors. Angle's CheckVariablesWithinPackingLimits() (which implements the spec's packing algorithm) thinks the varyings should fit.
+  - Workaround: Manually pack varyings in to vectors. Add test that we don't exceed 16 vectors without any additional packing.
