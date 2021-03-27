@@ -332,3 +332,7 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1695912](https://bugzilla.mozilla.org/show_bug.cgi?id=1695912) - Some Adreno 3xx drivers do not pack varyings as efficiently as they should
   - Description: Errors in glLinkProgram for some shaders due to varyings not fitting in 16 vectors. Angle's CheckVariablesWithinPackingLimits() (which implements the spec's packing algorithm) thinks the varyings should fit.
   - Workaround: Manually pack varyings in to vectors. Add test that we don't exceed 16 vectors without any additional packing.
+
+### [Bug 1630356](https://bugzilla.mozilla.org/show_bug.cgi?id=1630356) - Flat scalar varyings used to calculate UV coordinates result in entire UV coordinate calculation being performed as if flat on Adreno 3xx.
+  - Description: Flat scalar varyings that are used to calculate UV coordinates in fragment shader (such as `flat int vLayer` in composite.glsl and `flat float v_perspective` in brush_image cause the UV coordinates to be flat. This results in solid-coloured triangles being rendered, the color being the texture sample at the UV coordinate calculated for the provoking vertex.
+  - Workaround: Pack the varying in a vector (eg `vec2` or `ivec2`).
