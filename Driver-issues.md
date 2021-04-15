@@ -336,3 +336,11 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1630356](https://bugzilla.mozilla.org/show_bug.cgi?id=1630356) - Flat scalar varyings used to calculate UV coordinates result in entire UV coordinate calculation being performed as if flat on Adreno 3xx.
   - Description: Flat scalar varyings that are used to calculate UV coordinates in fragment shader (such as `flat int vLayer` in composite.glsl and `flat float v_perspective` in brush_image cause the UV coordinates to be flat. This results in solid-coloured triangles being rendered, the color being the texture sample at the UV coordinate calculated for the provoking vertex.
   - Workaround: Pack the varying in a vector (eg `vec2` or `ivec2`).
+
+### [Bug 1704783](https://bugzilla.mozilla.org/show_bug.cgi?id=1704783) - Texture swizzling doesn't appear to work correctly on PowerVR Rogue devices
+  - Description: Red and green channels appear swapped when rendering textures on PowerVR rogue. We were using RGBA internal format textures, uploading BGRA CPU data with an RGBA external format, and using texture swizzling.
+  - Workaround: Use BGRA internal format textures with no swizzling.
+
+### [Bug 1696039](https://bugzilla.mozilla.org/show_bug.cgi?id=1696039) - Texture uploads fail / appear corrupted on Adreno 3xx devices if stride of data in PBO is not a multiple of 128 bytes
+  - Description: Some glyphs were intermittently missing or distorted when browsing on Adreno 3xx. Aligning the stride to a multiple of 128 bytes avoids the issue. Note this is different than on Adreno 5xx and 6xx where we align the stride to 64 *pixels* for performance reasons. And also bug 1513185, where uploads with a stride aligned to 128 pixels on Adreno 3xx are broken because they always upload to the 0th layer of a texture array.
+  - Workaround: Pack PBO so that stride of data is aligned to 128 bytes on Adreno. Additionally, don't use texture arrays so that we don't hit bug 1513185.
