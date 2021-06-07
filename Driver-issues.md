@@ -344,3 +344,7 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1696039](https://bugzilla.mozilla.org/show_bug.cgi?id=1696039) - Texture uploads fail / appear corrupted on Adreno 3xx devices if stride of data in PBO is not a multiple of 128 bytes
   - Description: Some glyphs were intermittently missing or distorted when browsing on Adreno 3xx. Aligning the stride to a multiple of 128 bytes avoids the issue. Note this is different than on Adreno 5xx and 6xx where we align the stride to 64 *pixels* for performance reasons. And also bug 1513185, where uploads with a stride aligned to 128 pixels on Adreno 3xx are broken because they always upload to the 0th layer of a texture array.
   - Workaround: Pack PBO so that stride of data is aligned to 128 bytes on Adreno. Additionally, don't use texture arrays so that we don't hit bug 1513185.
+
+### [Bug 1712290](https://bugzilla.mozilla.org/show_bug.cgi?id=1712290) - Draw calls appear to use stale vertex buffer data after buffer orphaning on Adreno 3xx Android 9
+  - Description: Prior to draw calls we orphan the instance buffer and upload the new instance data. In cases where the buffer size is identical to a previous buffer (which is the common case when compositing picture cache tiles as they are not batched) the driver gets confused and appears to use the stale orphaned buffer data rather than the new buffer for the subsequent draw call.
+  - Workaround: Unbind and rebind the VAO after orphaning the VBO
