@@ -1,0 +1,1 @@
+GPUview traces a bunch of useful things. To expand the verbosity of the Windows Media Engine ETW events TRACE_WME=GUID can be changed to TRACE_WME=GUID:0:5
