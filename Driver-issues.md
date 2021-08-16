@@ -348,3 +348,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1712290](https://bugzilla.mozilla.org/show_bug.cgi?id=1712290) - Draw calls appear to use stale vertex buffer data after buffer orphaning on Adreno 3xx Android 9
   - Description: Prior to draw calls we orphan the instance buffer and upload the new instance data. In cases where the buffer size is identical to a previous buffer (which is the common case when compositing picture cache tiles as they are not batched) the driver gets confused and appears to use the stale orphaned buffer data rather than the new buffer for the subsequent draw call.
   - Workaround: Unbind and rebind the VAO after orphaning the VBO
+
+### [Bug 1720841](https://bugzilla.mozilla.org/show_bug.cgi?id=1720841) - Loop with dynamic number of iteration causing crash on Adreno 305/330
+ - Description: A for loop in a (fragment) shader with a number of iteation that depends on a varrying variable causes crashes, even though the number of iterations is low in practice.
+ - OS: Android
+ - Hardware: Adreno 330, Adreno 305
+ - Workaround: Limit the maximum number of iteration to something conservatively large.
