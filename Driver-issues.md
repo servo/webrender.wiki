@@ -353,4 +353,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Description: A for loop in a (fragment) shader with a number of iteation that depends on a varrying variable causes crashes, even though the number of iterations is low in practice.
  - OS: Android
  - Hardware: Adreno 330, Adreno 305
- - Workaround: Limit the maximum number of iteration to something conservatively large.
+ - Workaround: Limit the maximum number of iterations to something conservatively large.
+
+### [Bug 1726792](https://bugzilla.mozilla.org/show_bug.cgi?id=1726792) Shader compilation fails with GL_OES_EGL_image_external_essl3 on intel chromebook
+ - Description: The GL context reports thatit supports the extension GL_OES_EGL_image_external_essl3, however vertex shader compilation fails with `textureSize(samplerExternalOES, int)`.
+ - OS: ChromeOS
+ - hardware: Octopus (x86), Mesa driver
