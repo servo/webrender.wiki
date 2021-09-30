@@ -366,7 +366,7 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - OS: Android
  - hardware: Adreno 3xx
 
-### [Bug 1732726](https://bugzilla.mozilla.org/show_bug.cgi?id=1732726) Mapping a buffer can fail with DXGI_ERROR_WAS_STILL_DRAWING with ANGLE even if synchronized via a fence
+### [Bug 1732726](https://bugzilla.mozilla.org/show_bug.cgi?id=1732726) Mapping a PBO can fail with DXGI_ERROR_WAS_STILL_DRAWING with ANGLE even if synchronized via a fence
  - Description: At the end of each frame we associate used PBOs with a GL_SYNC_COMMANDS_COMPLETE fence object. At the beginning of each frame we poll the sync objects and enqueue PBOs associated to signaed fences for reuse. On ANGLE, however mapping the buffer of a recycled PBO sometimes fail with DXGI_ERROR_WAS_STILL_DRAWING. The problem was caught in various tests on CI.
  - Workaround: Wait for a fixed amount of frames when recycling PBOs on ANGLE.
  - OS: Windows
