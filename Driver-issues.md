@@ -359,3 +359,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Description: The GL context reports thatit supports the extension GL_OES_EGL_image_external_essl3, however vertex shader compilation fails with `textureSize(samplerExternalOES, int)`.
  - OS: ChromeOS
  - hardware: Octopus (x86), Mesa driver
+
+### [Bug 1731758](https://bugzilla.mozilla.org/show_bug.cgi?id=1731758) Brush blend renders garbage when using an `ivec4` varying on Adreno 3xx
+ - Description: The brush_blend shader was broken on Adreno 3xx due to using an `ivec4` varying for `v_funcs`. Garbage was rendered for all blend ops, not just component transfer. It's not clear why, but using an `int` or `ivec2` avoided the bug, whereas an `ivec3` or `ivec4` causes it.
+ - Workaround: Pack the func values in to a single component of an `ivec2` using bitshifting, rather than using an `ivec4`. We must use an `ivec2` instead of an `int` due to bug 1630356.
+ - OS: Android
+ - hardware: Adreno 3xx
