@@ -370,3 +370,8 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Description: At the end of each frame we associate used PBOs with a GL_SYNC_COMMANDS_COMPLETE fence object. At the beginning of each frame we poll the sync objects and enqueue PBOs associated to signaed fences for reuse. On ANGLE, however mapping the buffer of a recycled PBO sometimes fail with DXGI_ERROR_WAS_STILL_DRAWING. The problem was caught in various tests on CI.
  - Workaround: Wait for a fixed amount of frames when recycling PBOs on ANGLE.
  - OS: Windows
+
+### [Bug 1744334](https://bugzilla.mozilla.org/show_bug.cgi?id=1744334) Corrupted glyphs (Windows 11)
+ - Missing and corrupted glyphs in some places.
+ - Hardware: TODO: reportedly Dell 7706 2in1 with IRIS XE and nvidia MX350, need more precisions.
+ - OS: Windows 11
