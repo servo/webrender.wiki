@@ -274,6 +274,8 @@ To get GPUView (3.52.8.41) for Windows 7 you can use the Windows 7 SDK from here
 
 GPU vendor tools such as nvidia nsight appear to fail to work with Firefox's multi-process structutre. A work-around is to capture a frame (WebRender's built-in capture) and attach the GPU tool to wrench replaying that capture.
 
+AMD GPU Analyzer can be useful to get some performance-related information about shaders such as register pressure. It does not require an AMD GPU to run the analysis and works on linux. The Mali offline compiler can (also works on Linux) provides similar info.
+
 ## "Show Overdraw" mode<a name="anchor_26"></a>
 
 In Firefox, "Show Overdraw" mode can be annoying to enable, because `about:config` is not particularly user friendly when you can't see the text. To add a keyboard shortcut for it, open `about:config`, open the Web Console to get chrome privileged JavaScript, then paste the following:
