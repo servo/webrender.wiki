@@ -6,6 +6,8 @@ The process of updating WebRender is described in [README.webrender](http://sear
 
 ## Create a YAML testcase from an HTML testcase as rendered in Firefox
 
+(This tool was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1631039) in 2020, as it was untested and blocked some other work.)
+
 There is an environment variable for Firefox called `ENABLE_WR_RECORDING` which will cause Firefox to create binary recording files in the directory that you started Firefox from. These binary recordings can be converted into YAML frames using wrench.
 
 1. Start Firefox with `ENABLE_WR_RECORDING=1`, e.g.
