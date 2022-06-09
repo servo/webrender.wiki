@@ -89,6 +89,8 @@ For example: `OPTIMIZED=false DEBUGGER=rr ./script/headless.py rawtest`
 
 ## WebRender debug server<a name="anchor_9"></a>
 
+(This feature was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1709757) in 2021, as it wasn't being maintained.)
+
 When compiled with the "debugger" feature flag, WebRender starts up a debug server that can be accessed with a browser. The web interface allows toggling overlay debugging information and visualizing useful information such as the display list, and batches.
 
 example:
