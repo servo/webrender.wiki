@@ -84,7 +84,7 @@ By default, wrench will ignore the scene and skip directly to the frame. If you 
 
 ## Use the WebRender Debugger
 
-[This section is mostly copied from webrender/debugger/README.md which may be more up to date](https://github.com/servo/webrender/blob/master/debugger/README.md)
+(This tool was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1709757) in 2021, as it wasn't being maintained.)
 
 WebRender has a live web-based debugger! 
 
