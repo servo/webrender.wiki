@@ -184,6 +184,8 @@ To successfully replay the captures it's currently required to turn off the nati
 
 ## Tile view<a name="anchor_22"></a>
 
+(This tool was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1741114) in 2021, as it wasn't being maintained.)
+
 The `tileview/` directory contains a command line tool to visualize picture cache tiles from a capture.  It captures hundreds of frames of invalidation activity, so you can scrub the timeline to go back and inspect why the cache was invalidating.
 
 First, capture by enabling webrender and enabling `gfx.webrender.debug.tile-cache-logging`.  This will start recording into a circular buffer of (currently) 500 frames.  The log records interning activity so that opaque intern-IDs can be converted back to readable descriptions.  This however requires that the frame on which the primitive was interned is still available in this circular buffer.  Thus a common workflow is to enable the logging flag, shut down the browser, and fire it up again with the page-to-be-investigated on the command line; then "quickly" repro the problem, and hit Ctrl-Shift-3 to get a wr-capture.  This would guarantee that all relevant information is in the logs.  If this is a bit too complicated or stressful to pull off reliably, the brute force method is to [enlarge the buffer](https://searchfox.org/mozilla-central/source/gfx/wr/webrender/src/render_backend.rs#823) in a local build by just throwing lots of memory at it.
