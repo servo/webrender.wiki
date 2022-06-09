@@ -152,7 +152,7 @@ The builtin event tracing infrastructure records a lot of information that can b
 
 ## Profiling with the Gecko profiler<a name="anchor_19"></a>
 
-WebRender in Gecko is compatible with the built-in profiling infrastructure, select the "Firefox Graphics" presetin the setting panel to profile the right threads and avoid the voderhad of capturing screenshots. If you need to creat a custom setting, the following threasd are usually relevant to investigating WebRender performance:
+WebRender in Gecko is compatible with the built-in profiling infrastructure, select the "Firefox Graphics" preset in the setting panel to profile the right threads and avoid the overhead of capturing screenshots. If you need to create a custom setting, the following threads are usually relevant to investigating WebRender performance:
 
 - WRRenderBackend
 - WRSceneBuilder
