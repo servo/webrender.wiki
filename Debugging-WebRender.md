@@ -89,7 +89,7 @@ For example: `OPTIMIZED=false DEBUGGER=rr ./script/headless.py rawtest`
 
 ## WebRender debug server<a name="anchor_9"></a>
 
-(This feature was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1709757) in 2021, as it wasn't being maintained.)
+(This tool was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1709757) in 2021, as it wasn't being maintained.)
 
 When compiled with the "debugger" feature flag, WebRender starts up a debug server that can be accessed with a browser. The web interface allows toggling overlay debugging information and visualizing useful information such as the display list, and batches.
 
@@ -164,6 +164,8 @@ You can copy and paste the following: `GeckoMain,Compositor,WRRenderBackend,WRSc
 To profile WebRender's startup, set the environment variables `MOZ_PROFILER_STARTUP=1` and `MOZ_PROFILER_STARTUP_FILTERS=Renderer,RenderBackend` (Add any other thread name you need to profile during startup)
 
 ## Binary recording<a name="anchor_20"></a>
+
+(This tool was [removed](https://bugzilla.mozilla.org/show_bug.cgi?id=1631039) in 2020, as it was untested and blocked some other work.)
 
 WebRender allows dumping all incoming display lists in a binary file that can be re-played later, and individual frames can even be converted to YAML reftests. In order to use it from Gecko, it needs to be run with `ENABLE_WR_RECORDING=1` environment variable.
 
