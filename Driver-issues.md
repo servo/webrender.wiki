@@ -375,3 +375,12 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Missing and corrupted glyphs in some places.
  - Hardware: TODO: reportedly Dell 7706 2in1 with IRIS XE and nvidia MX350, need more precisions.
  - OS: Windows 11
+
+### [Bug 1633628](https://bugzilla.mozilla.org/show_bug.cgi?id=1633628) Dual source blending followed by ClearView on Sandybridge
+ - Description: Calling ClearView after using dual source blending causes a TDR
+ - Hardware: Sandybridge
+ - OS: Windows
+
+### [Bug 1784093](https://bugzilla.mozilla.org/show_bug.cgi?id=1784093) Driver hangs after using dual source blending
+ - OS: Windows
+ - Hardware: Sandybridge and Ivybridge
