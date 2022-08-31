@@ -384,3 +384,8 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 ### [Bug 1784093](https://bugzilla.mozilla.org/show_bug.cgi?id=1784093) Driver hangs after using dual source blending
  - OS: Windows
  - Hardware: Sandybridge and Ivybridge
+
+### [Bug 1708937](https://bugzilla.mozilla.org/show_bug.cgi?id=1708937) Gen6 shader miscompilation
+ - OS: Windows
+ - Description: standalone test case: https://github.com/jrmuizel/gen6-miscompilation
+ - Hardware: Intel Gen6
