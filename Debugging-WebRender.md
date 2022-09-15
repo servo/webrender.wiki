@@ -110,6 +110,8 @@ Works out of the box.
 
 Project page: https://github.com/apitrace/apitrace
 
+Traces can be converted to C++ using https://github.com/jrmuizel/apitrace/tree/tocpp
+
 ## RenderDoc<a name="anchor_14"></a>
 
 Works out of the box (almost). Allows inspecting the graphics state and individual draw calls. Doesn't provide shader debugging or pixel history on OpenGL.  [See this page for ANGLE specific tweaks that may be necessary](https://github.com/google/angle/blob/master/doc/DebuggingTips.md#running-angle-under-renderdoc).
