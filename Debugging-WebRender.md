@@ -27,6 +27,7 @@
     * [GPA](#anchor_28)
     * [ThinCast](#anchor_29)
     * [Tracy](#anchor_tracy)
+* [Shaders](#anchor_shaders)
 
 (This TOC is created manually, please add new anchors if you add sections -- thanks).
 
@@ -378,3 +379,6 @@ The steps above also work with wrench.
     * This unfortunately has no statistics, and plots as a line graph, not a bar chart.
     * Still very useful to see when & how many things happen -- cache evictions, GPU memory allocations, etc.
 * In both cases the text must be static, don't `format` dynamic strings.
+
+# Shaders<a name="anchor_shaders"></a>
+On macOS and maybe Windows, it's possible to get the AMD driver to dump information about the compiled shaders, including the disassembly, by setting the AMD_SC_DUMP_ALL=1 environment variable.
