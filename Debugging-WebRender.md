@@ -381,4 +381,4 @@ The steps above also work with wrench.
 * In both cases the text must be static, don't `format` dynamic strings.
 
 # Shaders<a name="anchor_shaders"></a>
-On macOS and maybe Windows, it's possible to get the AMD driver to dump information about the compiled shaders, including the disassembly, by setting the AMD_SC_DUMP_ALL=1 environment variable.
+On macOS and maybe Windows, it's possible to get the AMD driver to dump information about the compiled shaders, including the disassembly, by setting the `AMD_SC_DUMP_ALL=1` environment variable.
