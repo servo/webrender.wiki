@@ -2,7 +2,7 @@ This page contains various useful tips for working on WebRender in Firefox. See 
 
 ## The process of updating WebRender
 
-The process of updating WebRender is described in [README.webrender](http://searchfox.org/mozilla-central/source/gfx/doc/README.webrender) in mozilla-central.
+The process of updating WebRender is described in [README.webrender](https://searchfox.org/mozilla-central/source/gfx/webrender_bindings/README.webrender) in mozilla-central.
 
 ## Create a YAML testcase from an HTML testcase as rendered in Firefox
 
