@@ -178,8 +178,8 @@ vec3 get_yuv_offset_vector(int color_space) {
 
 ### [#3004](https://github.com/servo/webrender/issues/3004) - Slow flat varying implementation in ANGLE
 - Description: Because D3D11 and GLES3 don't use the same provoking vertex, ANGLE generates a geometry shader to paper over the difference. See https://chromium-review.googlesource.com/c/angle/angle/+/309155 and https://bugs.chromium.org/p/angleproject/issues/detail?id=754
-- Workaround: Don't use flat varyings the shaders.
 - OS: Windows
+- Workaround: Use the `ANGLE_provoking_vertex` extension to set the default provoking vertex, see https://searchfox.org/mozilla-central/rev/2e06f92ba068e32a9a7213ee726e8171f91605c7/gfx/wr/webrender/src/device/gl.rs#1473 See also the [ANGLE patch](https://bugs.chromium.org/p/angleproject/issues/detail?id=2829) that added support for the extension.
 
 ### [Bug 1496168](https://bugzilla.mozilla.org/show_bug.cgi?id=1496168) - ANGLE generates mipmaps in places where we don't want them
  - Description: (TODO)
