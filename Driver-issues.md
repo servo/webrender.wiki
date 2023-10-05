@@ -394,3 +394,6 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Description: Crash in the driver if a certain varrying is medium float instead of highp float.
  - OS: Android
  - Hardware: Arm Mali-T (from T628 through to T820)
+
+### [Bug 1856546](https://bugzilla.mozilla.org/show_bug.cgi?id=1856546) Missing rounded corners
+ - TODO affects a small amount of users
