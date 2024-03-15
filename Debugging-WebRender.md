@@ -177,6 +177,8 @@ WebRender allows dumping all incoming display lists in a binary file that can be
 WebRender has a debugging feature that serializes most of the internal state in a way that can be replayed in wrench (and inspected manually by looking at the generated text files in [RON](https://github.com/ron-rs/ron) format).
 This is integrated in Firefox Nightly and can be enabled by setting `gfx.webrender.debug.enable-capture=true` and used by pressing `Ctrl + Shift + 3` (on some keyboard layouts this may be `Ctrl + #`). Upon hitting these keys a folder `wr-capture` will be created in the current user's *home* directory. If an existing capture is there, we'll append a suffix number like `wr-capture.1`, `wr-capture.2`, and so forth, to avoid overwrites.
 
+Multi-account containers (an extension that is enabled by default) has a keyboard shortcut which conflicts with the one used for WebRender captures. To disable the conflicting shortcut, go to `about:addons` > click the gear icon > `Manage Extension Shortcuts` and make sure that `Ctrl + Shift + 3` is not used by the extension.
+
 To replay the capture in wrench, use the `wrench load <capture-path>` command.
 
 Note: there isn't currently a way to convert WR captures into YAML testcases.
