@@ -12,6 +12,7 @@
     * [Apitrace](#anchor_13)
     * [RenderDoc](#anchor_14)
     * [Shader debugging with Renderdoc](#anchor_15)
+    * [PIX](#anchor_pix)
     * [Mesa environment variables (Linux) ](#anchor_16)
     * [LPGPU2](#anchor_17)
     * [Event tracing for Windows (ETW)](#anchor_18)
