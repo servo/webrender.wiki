@@ -115,6 +115,8 @@ Traces can be converted to C++ using https://github.com/jrmuizel/apitrace/tree/t
 
 ## RenderDoc<a name="anchor_14"></a>
 
+Project page: https://renderdoc.org/
+
 Works out of the box (almost). Allows inspecting the graphics state and individual draw calls. Doesn't provide shader debugging or pixel history on OpenGL.  [See this page for ANGLE specific tweaks that may be necessary](https://github.com/google/angle/blob/master/doc/DebuggingTips.md#running-angle-under-renderdoc).
 
 On windows, start firefox with the `--wait-for-browser` command-line option. Otherwise the launcher process starts firefox and terminates right away which RenderDoc understands as the program terminating before anything interesting happened.
@@ -128,13 +130,17 @@ On Windows these may also help:
 * `browser.launcherProcess.enabled` to false;
 * renderdoc can't see frames when rendering to DirectComposition, so disable it via `gfx.webrender.compositor` = false;
 
-Project: https://renderdoc.org/
-
 ## Shader debugging with Renderdoc<a name="anchor_15"></a>
 
 Renderdoc supports debugging shaders with D3D on Windows.
 
 Running a **debug build** of wrench **with the `--angle` option** makes it possible to use Renderdoc's pixel history feature and step into the HLSL version of the shaders which, while not being the original GLSL source, is a lot easier to step through than the shader assembly available in release builds.
+
+## PIX<a name="anchor_pix"></a>
+
+Project page: https://devblogs.microsoft.com/pix/download/
+
+Works for wrench via angle and d3d11 on 12. Add `--angle` in wrench's command-line parameters.
 
 ## Mesa environment variables (Linux) <a name="anchor_16"></a>
 
