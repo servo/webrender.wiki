@@ -397,3 +397,8 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
 
 ### [Bug 1856546](https://bugzilla.mozilla.org/show_bug.cgi?id=1856546) Missing rounded corners
  - TODO affects a small amount of users
+
+### [Bug 1932416](https://bugzilla.mozilla.org/show_bug.cgi?id=1932416) Miscompilation on Adreno 3xx causing images to be rendered in black and white
+ - Description: Miscompilation in repetition variant of brush_image shader caused images to be rendered in black and white. Replacing an if statement with a mix() avoids the issue.
+ - OS: Android
+ - Hardware: Adreno 305 and 306
