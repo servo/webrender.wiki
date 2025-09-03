@@ -28,6 +28,7 @@
     * [GPA](#anchor_28)
     * [ThinCast](#anchor_29)
     * [Tracy](#anchor_tracy)
+    * [Integrated debugger (wrshell)](#anchor_wrshell)
 * [Shaders](#anchor_shaders)
 
 (This TOC is created manually, please add new anchors if you add sections -- thanks).
@@ -389,5 +390,39 @@ The steps above also work with wrench.
     * Still very useful to see when & how many things happen -- cache evictions, GPU memory allocations, etc.
 * In both cases the text must be static, don't `format` dynamic strings.
 
+## Integrated debugger (wrshell)<a name="anchor_wrshell"></a>
+
+### Build prerequisites
+
+Install SDL3 development package on linux
+- on Fedora: `dnf install SDL3-devel`
+
+### Starting the server
+
+WebRender must be built with `--features debugger`. The debug server starts up automatically if the build feature is set.
+
+For Gecko, set the `debugger` feature in `webrender_bindings/Cargo.toml`, then re-vendor rust dependencies and build.
+
+### Client CLI
+
+In `gfx/wr/wrshell`, `cargo run --release` Starts the REPL.
+
+In the REPL, type `help` to see a list of commands.
+`Ctrl+D` to quit.
+
+### Client GUI
+
+In `gfx/wr/wrshell`, `cargo run --release gui`.
+
+### Adding commands
+
+in `wrshell`, implement the `Command`trait defined in `wrshell/src/command.rs`. See examples of that in `wrshell/src/debug_command.rs`
+
+In WebRender, the entry point is `Debugger::start` defined in `webrender/src/debugger.rs`.
+
+To add more `DebugFlags` toggles, add to `do_debug_flags_ui` defined in `wrshell/src/gui.rs`.
+
+
 # Shaders<a name="anchor_shaders"></a>
 On macOS and maybe Windows, it's possible to get the AMD driver to dump information about the compiled shaders, including the disassembly, by setting the `AMD_SC_DUMP_ALL=1` environment variable.
+
