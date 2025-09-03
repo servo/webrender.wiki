@@ -392,6 +392,8 @@ The steps above also work with wrench.
 
 ## Integrated debugger (wrshell)<a name="anchor_wrshell"></a>
 
+More information at https://github.com/mozilla-firefox/firefox/blob/main/gfx/wr/wrshell/README.md
+
 ### Build prerequisites
 
 Install SDL3 development package on linux
