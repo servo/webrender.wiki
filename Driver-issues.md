@@ -402,3 +402,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Description: Miscompilation in repetition variant of brush_image shader caused images to be rendered in black and white. Replacing an if statement with a mix() avoids the issue.
  - OS: Android
  - Hardware: Adreno 305 and 306
+
+### Miscompilation of while(true) loops
+ - Description: Incorrect shader generated when using `while (true) {` and using `break` statements to exit the loop.
+ - Workaround: Use a loop condition that must be evaluated even if it always yields `true`, and hope that the shader compiler does not notice that the condition would always be true.
+ - OS: Linux
+ - Hardware: AMD Radeon 780M Graphics
