@@ -404,7 +404,7 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Hardware: Adreno 305 and 306
 
 ### Miscompilation of while(true) loops
- - Description: Incorrect shader generated when using `while (true) {` and using `break` statements to exit the loop.
+ - Description: Incorrect shader generated when using `while (true) {` and `break` statements to exit the loop. Some operations in the loop are missing.
  - Workaround: Use a loop condition that must be evaluated even if it always yields `true`, and hope that the shader compiler does not notice that the condition would always be true.
  - OS: Linux
  - Hardware: AMD Radeon 780M Graphics
