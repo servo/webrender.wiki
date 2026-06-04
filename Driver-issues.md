@@ -408,3 +408,9 @@ uploads. Creating and mapping the buffer works correctly, but attempting to uplo
  - Workaround: Use a loop condition that must be evaluated even if it always yields `true`, and hope that the shader compiler does not notice that the condition would always be true.
  - OS: Linux
  - Hardware: AMD Radeon 780M Graphics
+
+### [Bug 2044160](https://bugzilla.mozilla.org/show_bug.cgi?id=2044160) Shader compilation failure with multipline macros on Samsung phones
+ - Description: Compilation fails with chains of `#if defined(FOO) && defined(BAR && ...` borken up into multiple lines using backslashes to escape the end of line.
+ - OS: Android
+ - Hardware: Adreno 660
+ - Workaround: Write the chain of preprocessor conditions on a single line. 
